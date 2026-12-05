@@ -206,12 +206,53 @@ textarea::placeholder{color:#B9C1CD}
 .mi .ar{margin-left:auto;color:#C9D0DB}
 .mi small{color:#AEB6C3;font-size:11px;margin-left:auto}
 
+/* 钱包 */
+.coin-hero{margin:0 20px;border-radius:26px;padding:22px;color:#fff;background:linear-gradient(140deg,#1B1F27,#333A47);position:relative;overflow:hidden;box-shadow:0 18px 36px rgba(20,24,33,.2)}
+.coin-hero::after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,165,36,.3),transparent 70%)}
+.coin-hero .lab{font-size:11px;opacity:.62;letter-spacing:.5px}
+.coin-hero .coins-num{font-size:46px;font-weight:800;letter-spacing:-2px;color:#FFCB6B;line-height:1.1;margin-top:6px}
+.coin-hero .row{display:flex;gap:10px;margin-top:16px;position:relative;z-index:2}
+.coin-hero .row div{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.coin-hero .row b{font-size:16px;display:block}
+.coin-hero .row span{font-size:10px;opacity:.6}
+.ledger{margin:16px 20px 0;background:#fff;border-radius:20px;padding:4px 16px;box-shadow:var(--shs)}
+.lg{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F2F4F8}
+.lg:last-child{border-bottom:0}
+.lg .ic{width:34px;height:34px;border-radius:12px;background:#F5F6FA;display:grid;place-items:center;font-size:14px}
+.lg .tx{flex:1;min-width:0}
+.lg .tx b{font-size:12.5px;display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg .tx span{font-size:10.5px;color:#AEB6C3}
+.lg .am{font-size:13px;font-weight:700;white-space:nowrap}
+.lg .am.in{color:#0A9A6B}
+.lg .am.out{color:#E8482A}
+
+/* 诊断 */
+.diag-card{margin:0 20px 12px;background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shs)}
+.diag-card h4{margin:0 0 10px;font-size:13px}
+.kv{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px dashed #F2F4F8}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:600}
+.bar{height:8px;border-radius:4px;background:#EEF1F5;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#0FB981,#F5A524 70%,#E0382C)}
+.diag-note{font-size:11.5px;line-height:1.75;color:#5F6878;background:#F7F8FA;border-radius:12px;padding:12px;margin-top:10px}
+.diag-note b{color:#141821}
+
+/* 地点表单 */
+.field{background:#fff;border-radius:16px;padding:13px 14px;box-shadow:var(--shs);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.field input{border:0;outline:0;font-size:14px;font-family:inherit;flex:1;min-width:0;background:transparent;color:var(--ink)}
+.field select{border:0;outline:0;font-family:inherit;font-size:12.5px;background:#F2F4F8;border-radius:9px;padding:7px 8px;color:#5F6878}
+.seg{display:flex;background:#EDEFF4;border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:600;padding:9px;border-radius:11px;color:#7A8494;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,24,33,.08)}
+
 /* 覆盖层 */
 .toast{position:absolute;left:50%;top:70px;transform:translate(-50%,-14px);z-index:80;background:rgba(20,24,33,.92);color:#fff;font-size:12.5px;padding:11px 17px;border-radius:14px;opacity:0;transition:.28s;pointer-events:none;max-width:84%;text-align:center;line-height:1.5}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .modal{position:absolute;inset:0;z-index:75;background:rgba(14,17,22,.6);display:none;align-items:center;justify-content:center;padding:24px}
 .modal.show{display:flex}
 .modal .box{background:#fff;border-radius:24px;padding:18px;width:100%;max-width:320px;text-align:center}
+.success .gain{display:flex;gap:8px;margin:16px 0 22px;flex-wrap:wrap;justify-content:center}
+.success .gain span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:9px 13px;font-size:12px}
 .modal img{width:100%;border-radius:14px;display:block}
 .modal p{font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.7}
 .success{position:absolute;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;padding:36px;text-align:center;color:#fff;background:linear-gradient(165deg,#FF6A3D,#FF9E45 60%,#FFC15E)}
@@ -295,13 +336,54 @@ textarea::placeholder{color:#B9C1CD}
       <div style="padding:0 20px">
         <div class="mcard"><div class="mav" id="meAv">🧑</div><div style="flex:1"><h3 style="font-size:17px" id="meName">我</h3><div style="font-size:11px;color:#AEB6C3;margin-top:3px" id="meSub">当前身份</div></div><button class="pill mint" onclick="switchWho()" style="border:0;font-family:inherit">切换</button></div>
         <div class="menu">
-          <div class="mi" onclick="calibrate()"><div class="ic">📍</div>校准 5 个地点<small></small></div>
-          <div class="mi" onclick="exportData()"><div class="ic">📤</div>导出我的数据<small></small></div>
-          <div class="mi" onclick="importData()"><div class="ic">📥</div>从备份恢复<small></small></div>
-          <div class="mi" onclick="resetAll()"><div class="ic">🧹</div>清空所有记录<small></small></div>
+          <div class="mi" onclick="go('wallet')"><div class="ic">🪙</div>我的金币<span class="ar" id="meCoins">50</span></div>
+          <div class="mi" onclick="go('place')"><div class="ic">📍</div>添加地点（地图选点）<span class="ar">›</span></div>
+          <div class="mi" onclick="calibrate()"><div class="ic">🎯</div>校准现有地点<span class="ar">›</span></div>
+          <div class="mi" onclick="go('diagnose')"><div class="ic">📡</div>定位诊断<span class="ar">›</span></div>
+          <div class="mi" onclick="exportData()"><div class="ic">📤</div>导出我的数据<span class="ar">›</span></div>
+          <div class="mi" onclick="importData()"><div class="ic">📥</div>从备份恢复<span class="ar">›</span></div>
+          <div class="mi" onclick="resetAll()"><div class="ic">🧹</div>清空所有记录<span class="ar">›</span></div>
         </div>
         <div class="tip" style="padding-top:18px">「岛上见」没有服务器：任务通过微信发链接，照片只留在她手机里。<br>换手机前记得先「导出我的数据」。</div>
       </div>
+    </section>
+
+    <!-- 钱包 -->
+    <section class="screen" data-screen="wallet">
+      <div class="head"><button class="rb" onclick="go('me')">‹</button><div style="font-size:15px;font-weight:700">我的金币</div></div>
+      <div class="coin-hero">
+        <div class="lab">当前余额</div>
+        <div class="coins-num" id="wCoins">50</div>
+        <div class="row">
+          <div><b id="wFrozen">0</b><span>接单冻结中</span></div>
+          <div><b id="wEarned">0</b><span>累计获得</span></div>
+        </div>
+      </div>
+      <div class="sec"><h2>收支明细</h2><a onclick="go('home')">回到首页 ›</a></div>
+      <div class="ledger" id="ledger"></div>
+      <div class="tip" style="padding:16px 24px 0">规则：接单押 10 金币，完成退还；奖励由「我」在任务里设定。<br>金币只是记分，不能充值也不能提现。</div>
+    </section>
+
+    <!-- 添加地点 -->
+    <section class="screen" data-screen="place">
+      <div class="head"><button class="rb" onclick="go('me')">‹</button><div style="font-size:15px;font-weight:700">添加地点</div></div>
+      <div class="form">
+        <div class="seg" id="placeSeg">
+          <button data-mode="now" class="on">用当前位置</button>
+          <button data-mode="paste">粘贴地图坐标</button>
+        </div>
+        <div id="placeBody"></div>
+        <div class="tip">在高德 / 腾讯 / 百度地图里长按一个点 → 分享 → 复制链接 → 粘贴到这里，就能把任意地点加进来。</div>
+      </div>
+    </section>
+
+    <!-- 定位诊断 -->
+    <section class="screen" data-screen="diagnose">
+      <div class="head"><button class="rb" onclick="go('me')">‹</button><div style="font-size:15px;font-weight:700">定位诊断</div><button class="rb" style="margin-left:auto;width:auto;padding:0 13px;font-size:12px;font-weight:700" onclick="copyDiag()">复制</button></div>
+      <div class="diag-card" id="diagMain"></div>
+      <div class="diag-card" id="diagEnv"></div>
+      <div class="diag-card" id="diagAdvice"></div>
+      <div style="padding:4px 20px 0"><button class="btn line" onclick="runDiag()">重新测量 10 秒</button></div>
     </section>
 
   </main>
@@ -315,6 +397,7 @@ textarea::placeholder{color:#B9C1CD}
     <h2>打卡完成</h2>
     <p id="sLine"></p>
     <div class="qt" id="sNote"></div>
+    <div class="gain" id="sGain"></div>
     <button class="btn" style="background:#fff;color:#E8482A;max-width:240px" onclick="afterSuccess()">保存打卡卡片</button>
   </div>
 </div>
@@ -341,21 +424,32 @@ const SLOTS = [
   { id:'night',  name:'晚上',      sub:'20:00–23:00' }
 ];
 
+const DEPOSIT = 10;            // 接单押金，固定 10 金币
+const START_COINS = 50;        // 初始金币
+
 let S = {
   me: null,                  // 'me' | 'her'
   names: { me:'我', her:'宝宝' },
   places: JSON.parse(JSON.stringify(SEED_PLACES)),
   tasks: [],
+  wallet: { coins: START_COINS, frozen: 0, earned: 0 },
+  ledger: [],
+  settings: { coordSys: 'wgs84', useTolerance: true },
   geo: null,                 // {lat,lng,acc,at}
+  geoSamples: [],
   geoErr: null,
   cur: null,                 // 当前任务
-  draft: { placeId:'p4', radius:150, slot:'any', day:'today', note:'', stars:3 },
-  photo: null,               // dataURL
-  demo: false
+  draft: { placeId:'p4', radius:150, slot:'any', day:'today', note:'', reward:20 },
+  photo: null,
+  demo: false,
+  screen: null
 };
 
 function save(){
-  localStorage.setItem(KEY, JSON.stringify({ me:S.me, names:S.names, places:S.places, tasks:S.tasks }));
+  localStorage.setItem(KEY, JSON.stringify({
+    me:S.me, names:S.names, places:S.places, tasks:S.tasks,
+    wallet:S.wallet, ledger:S.ledger, settings:S.settings
+  }));
 }
 function load(){
   try{
@@ -366,6 +460,14 @@ function load(){
     if(d.places && d.places.length) S.places = d.places;
     if(d.tasks) S.tasks = d.tasks;
     if(d.me) S.me = d.me;
+    if(d.wallet) S.wallet = Object.assign({ coins:START_COINS, frozen:0, earned:0 }, d.wallet);
+    if(d.ledger) S.ledger = d.ledger;
+    if(d.settings) S.settings = Object.assign({ coordSys:'wgs84', useTolerance:true }, d.settings);
+    // 老数据迁移：星 → 金币奖励
+    S.tasks.forEach(function(t){
+      if(t.reward == null) t.reward = (t.stars || 3) * 10;
+      if(t.deposit == null) t.deposit = DEPOSIT;
+    });
   }catch(e){}
 }
 
@@ -466,6 +568,9 @@ function go(name){
   if (name === 'checkin'){ renderCheckin(); if (!S.geo) refreshGeo(); }
   if (name === 'album') renderAlbum();
   if (name === 'me') renderMe();
+  if (name === 'wallet') renderWallet();
+  if (name === 'place'){ renderPlace(); if (!S.geo) refreshGeo(); }
+  if (name === 'diagnose'){ renderDiagnose(); refreshGeo(); }
   const el = document.querySelector('[data-screen="' + name + '"]');
   if (el) el.scrollTop = 0;
 }
@@ -494,8 +599,8 @@ function switchWho(){
   toast('已切换为「' + S.names[S.me] + '」视角');
 }
 function makeSample(){
-  return { id: uid(), placeId:'p4', radius:150, slot:'eve', day:'today', stars:4,
-    note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', by:'me', at:Date.now() };
+  return { id: uid(), placeId:'p4', radius:150, slot:'eve', day:'today', reward:40, deposit:DEPOSIT,
+    note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', accepted:false, by:'me', at:Date.now() };
 }
 
 /* ============ 首页 ============ */
@@ -515,21 +620,22 @@ function renderHome(){
     $('#heroTitle').textContent = open.length ? 'TA 给你留了 ' + open.length + ' 个小任务' : '今天还没有任务';
     $('#heroSub').textContent = open.length ? '走到地方，拍张照就好' : '给 TA 发个消息撒个娇试试？';
     $('#heroStats').innerHTML =
+      '<div class="hs"><b>' + S.wallet.coins + '</b><span>金币余额</span></div>' +
       '<div class="hs"><b>' + done.length + '</b><span>已完成</span></div>' +
-      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>' +
-      '<div class="hs"><b>' + totalStars() + '</b><span>累计星星</span></div>';
+      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>';
     $('#listTitle').textContent = '待我出发';
-    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : 'p4') }) +
+    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : (S.places[0] || {}).id) }) +
       '<div class="map-tag">马鞍岛 · ' + S.places.length + ' 个地方</div>';
   } else {
-    $('#heroTitle').textContent = open.length ? '还有 ' + open.length + ' 个在等她' : '今天给她留点什么？';
-    $('#heroSub').textContent = open.length ? '她完成时会带着照片回来' : '选一个地方，写一句话，交给她';
+    const openN = open.length, acceptedN = open.filter(function(t){ return t.accepted; }).length;
+    $('#heroTitle').textContent = openN ? '还有 ' + openN + ' 个在等她' : '今天给她留点什么？';
+    $('#heroSub').textContent = openN ? (acceptedN ? '她已经接了 ' + acceptedN + ' 个，还没回来打卡' : '发出去了，等她接') : '选一个地方，写一句话，交给她';
     $('#heroStats').innerHTML =
+      '<div class="hs"><b>' + openN + '</b><span>在等她</span></div>' +
       '<div class="hs"><b>' + done.length + '</b><span>她的打卡</span></div>' +
-      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>' +
-      '<div class="hs"><b>' + totalStars() + '</b><span>她攒的星</span></div>';
+      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>';
     $('#listTitle').textContent = '我留的任务';
-    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : 'p4') }) +
+    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : (S.places[0] || {}).id) }) +
       '<div class="map-tag">马鞍岛 · ' + S.places.length + ' 个地方</div>';
   }
 
@@ -540,16 +646,17 @@ function renderHome(){
     $('#taskList').innerHTML = show.map(function(t){
       const p = place(t.placeId);
       const doneFlag = t.status === 'done';
+      const st = doneFlag ? '已完成' : (t.accepted ? '已接单' : '待接单');
       const emo = ['⛴','🏠','🏢','🌅','🔬'][S.places.findIndex(x => x.id === t.placeId)] || '📍';
       return '<div class="tk" onclick="openTask(\'' + t.id + '\')">' +
         '<div class="em">' + emo + '</div><div class="bd">' +
-        '<div class="tp"><span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + (doneFlag ? '已完成' : '待出发') + '</span>' +
-        '<span class="stars">' + stars(t.stars) + '</span></div>' +
+        '<div class="tp"><span class="pill ' + (doneFlag ? 'grey' : (t.accepted ? 'mint' : 'coral')) + '">' + st + '</span>' +
+        '<span style="font-size:12px;font-weight:700;color:#B77808">🪙 ' + t.reward + '</span></div>' +
         '<h3>' + p.name + '</h3>' +
         '<div class="mt">🕗 ' + dueText(t) + ' · 围栏 ' + t.radius + 'm</div>' +
         (t.note ? '<div class="mt">💬 ' + escapeHtml(t.note) + '</div>' : '') +
-        '<div class="ft"><span style="font-size:11px;color:#AEB6C3">' + (doneFlag ? '完成于 ' + timeStr(t.doneAt) : '还没人打卡') + '</span>' +
-        '<span style="font-size:11.5px;font-weight:700;color:' + (doneFlag ? '#0A9A6B' : '#E8482A') + '">' + (doneFlag ? '看照片' : (her ? '出发 ›' : '详情 ›')) + '</span></div>' +
+        '<div class="ft"><span style="font-size:11px;color:#AEB6C3">' + (doneFlag ? '完成于 ' + timeStr(t.doneAt) : ('押 ' + t.deposit + ' 金币')) + '</span>' +
+        '<span style="font-size:11.5px;font-weight:700;color:' + (doneFlag ? '#0A9A6B' : '#E8482A') + '">' + (doneFlag ? '看照片' : (t.accepted ? '去打卡' : (her ? '去接单' : '详情'))) + ' ›</span></div>' +
         '</div></div>';
     }).join('');
   }
@@ -579,17 +686,22 @@ function renderTask(){
   const p = place(t.placeId);
   const her = S.me === 'her';
   const doneFlag = t.status === 'done';
+  const accepted = !!t.accepted || doneFlag;
   $('#taskMap').innerHTML = islandSVG({ pins:[Object.assign({ icon:'📍' }, p)], focus: Object.assign({ radius:t.radius }, p) });
   $('#taskMapTag').textContent = p.name + ' · ' + t.radius + ' 米内';
 
+  const statePill = doneFlag ? '已完成 ' + timeStr(t.doneAt)
+    : (accepted ? '已接单 · 待出发' : '待接单');
+
   let body = '<h1 style="font-size:22px;letter-spacing:-.7px;line-height:1.3">' + p.name + '</h1>' +
     '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:11px">' +
-      '<span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + (doneFlag ? '已完成 ' + timeStr(t.doneAt) : '待出发') + '</span>' +
-      '<span class="pill gold">' + stars(t.stars) + '</span></div>' +
+      '<span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + statePill + '</span>' +
+      '<span class="pill gold">🪙 完成 +' + t.reward + '</span>' +
+      '<span class="pill grey">押 ' + t.deposit + '</span></div>' +
     '<div class="card" style="padding:4px 16px;margin-top:14px">' +
-      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📍</div><div class="tx"><b>' + p.hint + '</b><span>在中心 ' + t.radius + ' 米内打卡</span></div></div>' +
+      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📍</div><div class="tx"><b>' + p.hint + '</b><span>在中心 ' + t.radius + ' 米内打卡' + (t.radius <= 30 ? '（很严，必须走到点上）' : '') + '</span></div></div>' +
       '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">🕗</div><div class="tx"><b>' + dueText(t) + '</b><span>其它时间也可以，只是没那么应景</span></div></div>' +
-      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📷</div><div class="tx"><b>拍一张现场照片</b><span>照片带时间和坐标，只存在你手机里</span></div></div>' +
+      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">🪙</div><div class="tx"><b>接单押 ' + t.deposit + ' 金币，完成退还</b><span>完成再拿 +' + t.reward + ' 奖励；金币不够就不能接</span></div></div>' +
     '</div>';
   if (t.note) body += '<div class="note" style="margin-top:14px">「' + escapeHtml(t.note) + '」<div style="font-size:10.5px;color:#B08D7C;margin-top:6px">—— 我</div></div>';
   if (doneFlag && t.photo) body += '<img src="' + t.photo + '" style="width:100%;border-radius:18px;margin-top:14px;display:block">';
@@ -601,10 +713,17 @@ function renderTask(){
       ? '<button class="btn ghost" onclick="go(\'album\')">看看我都去过哪儿</button>'
       : '<button class="btn primary" onclick="saveCard(\'' + t.id + '\')">生成打卡卡片 / 保存</button>');
   } else if (her){
-    setDock('<div class="line"><span>到地方就能打卡</span><span>' + p.name + '</span></div><button class="btn primary" onclick="go(\'checkin\')">出发去打卡</button>');
+    if (accepted){
+      setDock('<div class="line"><span>押金已冻结 ' + t.deposit + ' 金币</span><span>' + p.name + '</span></div>' +
+        '<button class="btn primary" onclick="go(\'checkin\')">出发去打卡</button>');
+    } else {
+      setDock('<div class="line"><span>接单冻结 ' + t.deposit + ' 金币 · 完成退还</span><span>余额 ' + S.wallet.coins + '</span></div>' +
+        '<button class="btn primary" onclick="acceptTask()">接单 · 押 ' + t.deposit + ' 金币</button>');
+    }
   } else {
-    setDock('<div class="line"><span>把这个任务发给她</span><span>微信里打开即可</span></div>' +
-      '<button class="btn primary" onclick="shareTask(\'' + t.id + '\')">复制 / 分享任务链接</button>');
+    setDock('<div class="line"><span>把这个任务发给她</span><span>' + (accepted ? '已接单' : '还没人接') + '</span></div>' +
+      '<button class="btn primary" onclick="shareTask(\'' + t.id + '\')">复制 / 分享任务链接</button>' +
+      '<button class="btn ghost" style="margin-top:8px;padding:12px;font-size:13px" onclick="deleteTask(\'' + t.id + '\')">删除这个任务</button>');
   }
   $('#shareBtn').onclick = function(){ shareTask(t.id); };
 }
@@ -619,27 +738,31 @@ function renderForm(){
       return '<button class="pl ' + (d.placeId === p.id ? 'on' : '') + '" data-place="' + p.id + '"><b>' + emos[i] + ' ' + p.name + '</b><span>' + p.hint + '</span></button>';
     }).join('') + '</div>' +
     '<div class="slider" style="margin-top:12px"><div class="top"><b>围栏半径</b><em>' + d.radius + '<small>米</small></em></div>' +
-      '<input type="range" id="rRange" min="50" max="500" step="10" value="' + d.radius + '" style="--p:' + ((d.radius-50)/4.5) + '%">' +
-      '<div class="scale"><span>50m 精确</span><span>150m 适中</span><span>500m 宽松</span></div></div>' +
+      '<input type="range" id="rRange" min="10" max="500" step="10" value="' + d.radius + '" style="--p:' + ((d.radius-10)/4.9) + '%">' +
+      '<div class="scale"><span>10m 必须走到点</span><span>150m 附近即可</span><span>500m 宽松</span></div></div>' +
     '<h2 style="margin-top:22px">什么时候？</h2><div class="sub">不设硬性截止——错过了也能补，只是没那么应景。</div>' +
     '<div class="opts">' + SLOTS.map(function(s){
       return '<button class="opt ' + (d.slot === s.id ? 'on' : '') + '" data-slot="' + s.id + '"><b>' + s.name + '</b><span>' + s.sub + '</span></button>';
     }).join('') + '</div>' +
     '<h2 style="margin-top:22px">想对她说</h2><div class="sub">一句话就好，别写作文。</div>' +
     '<textarea id="noteIn" rows="3" placeholder="例如：今天风大，去海边替我看看桥。">' + escapeHtml(d.note) + '</textarea>' +
-    '<div class="star-pick" style="margin-top:12px"><b style="font-size:13px">这件事值几颗星</b>' +
-      '<div class="ss" id="starPick">' + [1,2,3,4,5].map(function(n){ return '<span data-star="' + n + '" class="' + (n <= d.stars ? 'on' : '') + '">★</span>'; }).join('') + '</div></div>' +
-    '<div class="tip">星星只是记分，真正的奖励由你在现实里给。</div>';
+    '<div class="star-pick" style="margin-top:12px"><b style="font-size:13px">完成奖励</b>' +
+      '<div style="display:flex;align-items:center;gap:14px">' +
+        '<button class="rb" style="width:30px;height:30px;font-size:17px" data-rw="-5">−</button>' +
+        '<b style="font-size:17px;color:#E8482A;min-width:56px;text-align:center">' + d.reward + ' 🪙</b>' +
+        '<button class="rb" style="width:30px;height:30px;font-size:17px" data-rw="5">＋</button>' +
+      '</div></div>' +
+    '<div class="tip">她接单时押 ' + DEPOSIT + ' 金币，完成后退还；上面这个奖励在完成时发放。</div>';
 
   document.querySelectorAll('[data-place]').forEach(function(b){ b.onclick = function(){ d.placeId = b.dataset.place; renderForm(); }; });
   document.querySelectorAll('[data-slot]').forEach(function(b){ b.onclick = function(){ d.slot = b.dataset.slot; renderForm(); }; });
-  document.querySelectorAll('[data-star]').forEach(function(b){ b.onclick = function(){ d.stars = +b.dataset.star; renderForm(); }; });
+  document.querySelectorAll('[data-rw]').forEach(function(b){ b.onclick = function(){ d.reward = Math.min(200, Math.max(5, d.reward + (+b.dataset.rw))); renderForm(); }; });
   const noteIn = $('#noteIn');
   noteIn.oninput = function(){ d.note = noteIn.value; };
   const rr = $('#rRange');
   rr.oninput = function(e){
     d.radius = +e.target.value;
-    e.target.style.setProperty('--p', ((d.radius-50)/4.5) + '%');
+    e.target.style.setProperty('--p', ((d.radius-10)/4.9) + '%');
     $('#formBody .top em').innerHTML = d.radius + '<small>米</small>';
   };
 
@@ -647,12 +770,39 @@ function renderForm(){
 }
 function publish(){
   const d = S.draft;
-  const t = { id: uid(), placeId:d.placeId, radius:d.radius, slot:d.slot, day:'today', stars:d.stars, note:d.note.trim(), status:'open', at:Date.now() };
+  const t = { id: uid(), placeId:d.placeId, radius:d.radius, slot:d.slot, day:'today',
+    reward:d.reward, deposit:DEPOSIT, note:d.note.trim(), status:'open', accepted:false, at:Date.now() };
   S.tasks.push(t); save();
   S.cur = t;
-  S.draft = { placeId:'p4', radius:150, slot:'any', day:'today', note:'', stars:3 };
+  S.draft = { placeId:'p4', radius:150, slot:'any', day:'today', note:'', reward:20 };
   go('task');
   toast('已留给她 · 点右上角发给她');
+}
+
+/* 接单（她） */
+function acceptTask(){
+  const t = S.cur; if (!t) return;
+  if (t.accepted) { go('checkin'); return; }
+  if (S.wallet.coins < t.deposit) {
+    toast('金币不够啦（还差 ' + (t.deposit - S.wallet.coins) + ' 个），先完成手头的任务赚回来');
+    return;
+  }
+  S.wallet.coins -= t.deposit;
+  S.wallet.frozen += t.deposit;
+  S.ledger.unshift({ ic:'🔒', t:'接单押金', s:place(t.placeId).name + ' · ' + timeStr(Date.now()), am:-t.deposit });
+  t.accepted = true; t.acceptedAt = Date.now();
+  save(); renderTask();
+  toast('已接单，冻结 ' + t.deposit + ' 金币（完成后退还）');
+}
+
+/* 删除任务（他） */
+function deleteTask(id){
+  const t = S.tasks.find(x => x.id === id);
+  if (!t) return;
+  if (!confirm('删除这个任务？\n只从你这里移除，她手机上已收下的不会消失。')) return;
+  S.tasks = S.tasks.filter(x => x.id !== id);
+  if (S.cur && S.cur.id === id) S.cur = null;
+  save(); go('home'); toast('已删除');
 }
 
 /* ============ 分享链接 ============ */
@@ -666,9 +816,11 @@ function b64d(str){
 function shareTask(id){
   const t = S.tasks.find(x => x.id === id); if (!t) return;
   const p = place(t.placeId);
-  const payload = { t:t.id, p:t.placeId, n:t.stars, r:t.radius, s:t.slot, d:t.note, pl:p.name, la:p.lat, ln:p.lng, h:p.hint };
+  const payload = { t:t.id, p:t.placeId, rw:t.reward, dp:t.deposit, r:t.radius, s:t.slot, d:t.note, pl:p.name, la:p.lat, ln:p.lng, h:p.hint };
   const url = location.origin + location.pathname + '#t=' + b64e(payload);
-  const text = '「岛上见」你在马鞍岛有个任务：' + p.name + '\n' + (t.note ? '“' + t.note + '”\n' : '') + '打开链接收下：' + url;
+  const text = '「岛上见」你在马鞍岛有个任务：' + p.name + '\n' +
+    (t.note ? '“' + t.note + '”\n' : '') +
+    '完成 +' + t.reward + ' 金币（接单先押 ' + t.deposit + '）\n打开链接收下：' + url;
   copyText(text, '任务链接已复制，粘贴到微信发给她');
 }
 
@@ -682,7 +834,8 @@ function importFromHash(){
     if (S.tasks.some(x => x.id === d.t)) { toast('这个任务你已经收过了'); S.cur = S.tasks.find(x => x.id === d.t); go('task'); return true; }
     const p = { id:d.p, name:d.pl, hint:d.h || '', lat:d.la, lng:d.ln, fixed:false };
     if (!S.places.some(x => x.id === p.id)) S.places.push(p);
-    S.tasks.push({ id:d.t, placeId:d.p, radius:d.r, slot:d.s || 'any', day:'today', stars:d.n || 3, note:d.d || '', status:'open', at:Date.now(), by:'me' });
+    S.tasks.push({ id:d.t, placeId:d.p, radius:d.r, slot:d.s || 'any', day:'today',
+      reward: d.rw || 20, deposit: d.dp || DEPOSIT, note:d.d || '', status:'open', accepted:false, at:Date.now(), by:'me' });
     S.me = 'her'; S.cur = S.tasks[S.tasks.length - 1];
     save();
     try { history.replaceState(null, '', location.pathname); } catch(e){ location.hash = ''; }
@@ -692,73 +845,163 @@ function importFromHash(){
   }catch(e){ return false; }
 }
 
-/* ============ 定位 ============ */
-function getGeo(){
+/* ============ 坐标系（WGS-84 / GCJ-02 / BD-09） ============ */
+const PI = Math.PI, AXIS = 6378245.0, EE = 0.00669342162296594323, X_PI = PI * 3000 / 180;
+function outOfChina(lat, lng){ return !(lng > 73.66 && lng < 135.05 && lat > 3.86 && lat < 53.55); }
+function _tLat(x, y){
+  let r = -100 + 2*x + 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+  r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI)) * 2/3;
+  r += (20*Math.sin(y*PI) + 40*Math.sin(y/3*PI)) * 2/3;
+  r += (160*Math.sin(y/12*PI) + 320*Math.sin(y*PI/30)) * 2/3;
+  return r;
+}
+function _tLng(x, y){
+  let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+  r += (20*Math.sin(6*x*PI) + 20*Math.sin(2*x*PI)) * 2/3;
+  r += (20*Math.sin(x*PI) + 40*Math.sin(x/3*PI)) * 2/3;
+  r += (150*Math.sin(x/12*PI) + 300*Math.sin(x/30*PI)) * 2/3;
+  return r;
+}
+function wgs2gcj(lat, lng){
+  if (outOfChina(lat, lng)) return { lat:lat, lng:lng };
+  let dLat = _tLat(lng - 105, lat - 35), dLng = _tLng(lng - 105, lat - 35);
+  const radLat = lat / 180 * PI;
+  let magic = Math.sin(radLat); magic = 1 - EE * magic * magic;
+  const sq = Math.sqrt(magic);
+  dLat = (dLat * 180) / ((AXIS * (1 - EE)) / (magic * sq) * PI);
+  dLng = (dLng * 180) / (AXIS / sq * Math.cos(radLat) * PI);
+  return { lat: lat + dLat, lng: lng + dLng };
+}
+function gcj2wgs(lat, lng){
+  let w = { lat:lat, lng:lng };
+  for (let i = 0; i < 3; i++){ const g = wgs2gcj(w.lat, w.lng); w = { lat: w.lat - (g.lat - lat), lng: w.lng - (g.lng - lng) }; }
+  return w;
+}
+function gcj2bd(lat, lng){
+  const z = Math.sqrt(lng*lng + lat*lat) + 0.00002 * Math.sin(lat * X_PI);
+  const t = Math.atan2(lat, lng) + 0.000003 * Math.cos(lng * X_PI);
+  return { lat: z * Math.sin(t) + 0.006, lng: z * Math.cos(t) + 0.0065 };
+}
+function bd2gcj(lat, lng){
+  const x = lng - 0.0065, y = lat - 0.006;
+  const z = Math.sqrt(x*x + y*y) - 0.00002 * Math.sin(y * X_PI);
+  const t = Math.atan2(y, x) - 0.000003 * Math.cos(x * X_PI);
+  return { lat: z * Math.sin(t), lng: z * Math.cos(t) };
+}
+function toWgs(pt){
+  if (!pt) return pt;
+  if (pt.sys === 'bd09'){ const g = bd2gcj(pt.lat, pt.lng); return Object.assign({}, pt, gcj2wgs(g.lat, g.lng), { sys:'wgs84' }); }
+  if (pt.sys === 'gcj02'){ return Object.assign({}, pt, gcj2wgs(pt.lat, pt.lng), { sys:'wgs84' }); }
+  return Object.assign({}, pt, { sys:'wgs84' });
+}
+function fmtCoord(lat, lng){ return lat.toFixed(6) + ', ' + lng.toFixed(6); }
+
+/* 解析「高德/腾讯/百度/苹果/纯文本」坐标为 WGS-84 */
+function parseCoord(text){
+  const s = String(text || '').trim();
+  if (!s) return null;
+  const low = s.toLowerCase();
+  let sys = 'wgs84';
+  if (/amap\.com|uri\.amap/.test(low)) sys = 'gcj02';
+  else if (/map\.qq\.com|apis\.map\.qq/.test(low)) sys = 'gcj02';
+  else if (/baidu\.com/.test(low)) sys = 'bd09';
+  else if (/maps\.apple\.com|google\.com\/maps/.test(low)) sys = 'wgs84';
+  const nums = (s.match(/-?\d{1,3}\.\d{3,}/g) || []).map(Number).filter(function(n){ return Math.abs(n) < 400; });
+  if (nums.length < 2) return null;
+  let a = nums[0], b = nums[1], lat, lng;
+  if (Math.abs(a) > 60){ lng = a; lat = b; } else { lat = a; lng = b; }
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return toWgs({ lat:lat, lng:lng, sys:sys });
+}
+
+/* ============ 定位（多次采样取最优精度） ============ */
+function sampleGeo(seconds, onStep){
+  seconds = seconds || 8;
   return new Promise(function(resolve){
     if (S.demo){
       const p = place(S.cur ? S.cur.placeId : S.draft.placeId);
-      const jitter = S.demoOffset || { la:0.0016, ln:0.0012 };
-      resolve({ lat: p.lat + jitter.la, lng: p.lng + jitter.ln, acc: 9, at: Date.now() });
+      const j = S.demoOffset || { la: 0.0016, ln: 0.0012 };
+      const g = { lat: p.lat + j.la, lng: p.lng + j.ln, acc: 9, at: Date.now() };
+      S.geoSamples = [g, Object.assign({}, g, { acc: 12 }), Object.assign({}, g, { acc: 7 })];
+      if (onStep) onStep(g, S.geoSamples);
+      setTimeout(function(){ resolve(g); }, 60);
       return;
     }
     if (!navigator.geolocation){ S.geoErr = '这台设备不支持定位'; resolve(null); return; }
-    let done = false;
-    const timer = setTimeout(function(){ if (!done){ done = true; S.geoErr = '定位超时，换个开阔的地方再试'; resolve(null); } }, 12000);
-    navigator.geolocation.getCurrentPosition(
-      function(pos){
-        if (done) return; done = true; clearTimeout(timer);
-        resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0, at: Date.now() });
-      },
-      function(err){
-        if (done) return; done = true; clearTimeout(timer);
-        S.geoErr = err && err.code === 1 ? '定位权限被拒绝，请在微信里允许' : '定位失败，换个地方再试';
-        resolve(null);
-      },
-      { enableHighAccuracy: true, timeout: 11000, maximumAge: 0 }
-    );
+    let best = null, done = false, id = null;
+    function finish(){ if (done) return; done = true; if (id !== null){ try { navigator.geolocation.clearWatch(id); } catch(e){} } resolve(best); }
+    try{
+      id = navigator.geolocation.watchPosition(function(pos){
+        const g = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: Math.round(pos.coords.accuracy || 0), at: Date.now() };
+        S.geoSamples = (S.geoSamples || []).concat([g]).slice(-60);
+        if (!best || g.acc < best.acc) best = g;
+        if (onStep) onStep(best, S.geoSamples);
+      }, function(err){
+        S.geoErr = err && err.code === 1 ? '定位权限被拒绝，请在微信里允许' : (err && err.code === 3 ? '定位超时，走到开阔处再试' : '定位失败，换个地方再试');
+        finish();
+      }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    }catch(e){ S.geoErr = '定位不可用'; finish(); }
+    setTimeout(finish, seconds * 1000);
   });
 }
-function retryGeo(){ S.geoErr = null; refreshGeo(); }
+function retryGeo(){ S.geo = null; S.geoSamples = []; refreshGeo(); }
 function refreshGeo(){
-  getGeo().then(function(g){
-    S.geo = g;
+  S.geoErr = null; S.geoSamples = [];
+  sampleGeo(8, function(best){
+    S.geo = best;
     if (S.screen === 'checkin') renderCheckin();
+    if (S.screen === 'diagnose') renderDiagLive(best);
+    if (S.screen === 'place') renderPlace();
+  }).then(function(best){
+    if (best) S.geo = best;
+    if (S.screen === 'checkin') renderCheckin();
+    if (S.screen === 'diagnose') renderDiagnose();
+    if (S.screen === 'place') renderPlace();
   });
 }
+function isWeChat(){ return /MicroMessenger/i.test(navigator.userAgent); }
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 
 /* ============ 打卡 ============ */
 function renderCheckin(){
   const t = S.cur; if (!t) return go('home');
   const p = place(t.placeId);
   const g = S.geo;
-  let dist = null, inFence = false;
+  const acc = g ? Math.max(1, g.acc) : 0;
+  let dist = null, strict = false, tolerant = false;
   if (g){
     dist = haversine(g, p);
-    inFence = dist <= t.radius;
+    strict = dist <= t.radius;
+    tolerant = (dist - acc) <= t.radius;   // 误差圆与围栏相交
   }
+  const useTol = S.settings.useTolerance !== false;
+  const pass = strict || (useTol && tolerant);
+  const samples = (S.geoSamples || []).length;
+
   $('#ciMap').innerHTML = islandSVG({
     pins:[Object.assign({ icon:'📍' }, p)],
     focus: Object.assign({ radius:t.radius }, p),
     user: g
   });
-  $('#ciTag').textContent = g ? '定位成功 · 精度 ±' + Math.round(g.acc) + 'm' : (S.geoErr || '正在定位…');
+  $('#ciTag').textContent = g ? '定位成功 · ±' + Math.round(acc) + 'm · 采样 ' + samples + ' 次' : (S.geoErr || '正在定位…');
   $('#ciTag').classList.toggle('bad', !g && !!S.geoErr);
 
   const num = $('#ringNum'), txt = $('#ringTxt'), arc = $('#ringArc');
   if (g){
     const ratio = Math.max(0, Math.min(1, 1 - dist / (t.radius * 3)));
     arc.style.strokeDashoffset = String(327 * (1 - ratio));
-    arc.style.stroke = inFence ? '#0FB981' : '#FF5A36';
-    num.textContent = inFence ? '到了' : fmtDist(dist);
-    num.style.color = inFence ? '#0A9A6B' : '';
-    txt.textContent = inFence ? '距中心 ' + fmtDist(dist) : '还差 ' + fmtDist(Math.max(0, dist - t.radius));
+    arc.style.stroke = pass ? '#0FB981' : '#FF5A36';
+    num.textContent = strict ? '到了' : (pass ? '边缘' : fmtDist(dist));
+    num.style.color = pass ? '#0A9A6B' : '';
+    txt.textContent = strict ? '距中心 ' + fmtDist(dist)
+      : (pass ? '含 ±' + Math.round(acc) + 'm 误差' : '还差 ' + fmtDist(Math.max(0, dist - t.radius)));
   } else {
     num.textContent = '—'; txt.textContent = S.geoErr || '定位中';
   }
 
   const items = [
-    { ok: !!g, bad: !g && !!S.geoErr, b:'拿到位置', s: g ? '精度 ±' + Math.round(g.acc) + ' 米' : (S.geoErr || '请求定位…') },
-    { ok: inFence, b:'走进 ' + t.radius + ' 米范围', s: g ? (inFence ? '距中心 ' + fmtDist(dist) : '距中心 ' + fmtDist(dist)) : '等待定位' },
+    { ok: !!g, bad: !g && !!S.geoErr, b:'拿到位置', s: g ? '精度 ±' + Math.round(acc) + ' 米 · 采样 ' + samples + ' 次' : (S.geoErr || '请求定位…') },
+    { ok: pass, b:'走进 ' + t.radius + ' 米范围', s: g ? (strict ? '距中心 ' + fmtDist(dist) : (pass ? '在边缘，已按 ±' + Math.round(acc) + 'm 误差放行' : '距中心 ' + fmtDist(dist) + '，还需靠近 ' + fmtDist(dist - t.radius))) : '等待定位' },
     { ok: !!S.photo, b:'拍一张现场照片', s: S.photo ? '已拍 · 已加水印' : '还没拍' }
   ];
   $('#checks').innerHTML = items.map(function(i){
@@ -767,11 +1010,12 @@ function renderCheckin(){
   }).join('');
 
   $('#ciWarn').classList.toggle('show', !g && !!S.geoErr);
-  if (!g && S.geoErr) $('#ciWarn').innerHTML = '⚠️ ' + S.geoErr + '。iOS 需要在「设置 → 微信 → 位置」里允许，安卓在微信右上角「…→ 位置」里开启。';
+  if (!g && S.geoErr) $('#ciWarn').innerHTML = '⚠️ ' + S.geoErr + '。iOS：设置 → 微信 → 位置 → 选「使用 App 时」并打开**精确位置**；安卓：微信右上角「…」→ 位置信息。';
 
-  const ready = inFence && !!S.photo;
-  setDock('<div class="line"><span>' + (ready ? '可以打卡了' : (inFence ? '再拍一张就好' : '走到范围内再打卡')) + '</span><span>' + (g ? '±' + Math.round(g.acc) + 'm' : '无定位') + '</span></div>' +
-    '<button class="btn primary" ' + (ready ? '' : 'disabled') + ' onclick="doCheckin()">' + (ready ? '打卡，告诉 TA 我到了' : (inFence ? '先拍张照片' : '还没走到')) + '</button>');
+  const ready = pass && !!S.photo;
+  setDock('<div class="line"><span>' + (ready ? '可以打卡了' : (pass ? '再拍一张就好' : '走到范围内再打卡')) + '</span><span>' + (g ? '±' + Math.round(acc) + 'm' : '无定位') + '</span></div>' +
+    '<button class="btn primary" ' + (ready ? '' : 'disabled') + ' onclick="doCheckin()">' +
+      (ready ? '打卡，告诉 TA 我到了' : (pass ? '先拍张照片' : '还没走到')) + '</button>');
 }
 
 function pickPhoto(){
@@ -825,11 +1069,19 @@ $('#fileIn').addEventListener('change', function(e){
 function doCheckin(){
   const t = S.cur, p = place(t.placeId), g = S.geo;
   const dist = haversine(g, p);
+  const reward = t.reward || 20, dep = t.deposit || DEPOSIT;
   t.status = 'done'; t.doneAt = Date.now(); t.photo = S.photo;
   t.dist = dist; t.acc = g.acc; t.lat = g.lat; t.lng = g.lng;
+  // 押金退还 + 奖励发放
+  S.wallet.coins += dep + reward;
+  S.wallet.frozen = Math.max(0, S.wallet.frozen - dep);
+  S.wallet.earned += reward;
+  S.ledger.unshift({ ic:'🏁', t:'完成奖励 · ' + p.name, s: timeStr(Date.now()), am: +reward });
+  S.ledger.unshift({ ic:'🔓', t:'押金退还 · ' + p.name, s: timeStr(Date.now()), am: +dep });
   save();
   $('#sLine').innerHTML = '你在 ' + p.name + ' · 距中心 ' + fmtDist(dist) + '<br>' + timeStr(t.doneAt) + ' · 定位精度 ±' + Math.round(g.acc) + ' 米';
   $('#sNote').textContent = t.note ? '「' + t.note + '」' : '今天也好好活动了一下。';
+  $('#sGain').innerHTML = '<span>押金退回 +' + dep + '</span><span>奖励 +' + reward + '</span><span>余额 ' + S.wallet.coins + '</span>';
   $('#success').classList.add('show');
 }
 
@@ -863,8 +1115,8 @@ function saveCard(id){
     ctx.fillText('我到了 · ' + p.name, margin, margin + ph + 78);
 
     ctx.fillStyle = '#FF5A36';
-    ctx.font = '700 32px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText('★'.repeat(t.stars) + '☆'.repeat(Math.max(0, 5 - t.stars)), margin, margin + ph + 128);
+    ctx.font = '700 34px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('+' + t.reward + ' 金币', margin, margin + ph + 130);
 
     ctx.fillStyle = '#7A8494';
     ctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
@@ -927,25 +1179,166 @@ function renderAlbum(){
   $('#albumList').innerHTML = done.map(function(t){
     const p = place(t.placeId);
     return '<div class="tl-item"><img src="' + t.photo + '"><div class="tl-body">' +
-      '<h4>' + p.name + ' <span style="color:#F5A524;font-size:12px">' + '★'.repeat(t.stars) + '</span></h4>' +
+      '<h4>' + p.name + ' <span style="color:#B77808;font-size:12px">+' + t.reward + ' 金币</span></h4>' +
       '<div class="m">' + new Date(t.doneAt).toLocaleString('zh-CN', { hour12:false }) + ' · 距中心 ' + fmtDist(t.dist) + '</div>' +
       (t.note ? '<div class="n">「' + escapeHtml(t.note) + '」</div>' : '') +
       '</div></div>';
   }).join('');
 }
 
-/* ============ 设置 ============ */
+/* ============ 钱包 ============ */
+function renderWallet(){
+  $('#wCoins').textContent = S.wallet.coins;
+  $('#wFrozen').textContent = S.wallet.frozen;
+  $('#wEarned').textContent = S.wallet.earned;
+  if (!S.ledger.length){
+    $('#ledger').innerHTML = '<div class="empty">还没有记录。<br>接单会扣 10 金币，完成后连押金一起退回来。</div>';
+    return;
+  }
+  $('#ledger').innerHTML = S.ledger.slice(0, 60).map(function(l){
+    return '<div class="lg"><div class="ic">' + l.ic + '</div>' +
+      '<div class="tx"><b>' + escapeHtml(l.t) + '</b><span>' + l.s + '</span></div>' +
+      '<div class="am ' + (l.am > 0 ? 'in' : 'out') + '">' + (l.am > 0 ? '+' : '') + l.am + '</div></div>';
+  }).join('');
+}
+
+/* ============ 定位诊断 ============ */
+function renderDiagLive(best){
+  if (!best) return;
+  $('#diagMain').innerHTML =
+    '<h4>实时精度（持续采样中…）</h4>' +
+    '<div class="kv"><span>当前最优精度</span><b>±' + Math.round(best.acc) + ' 米</b></div>' +
+    '<div class="bar"><i style="width:' + Math.min(100, Math.max(4, (1 - Math.min(best.acc, 200)/200) * 100)) + '%"></i></div>' +
+    '<div class="kv" style="border:0"><span>坐标系</span><b>WGS-84</b></div>' +
+    '<div class="kv" style="border:0"><span>经纬度</span><b>' + fmtCoord(best.lat, best.lng) + '</b></div>';
+}
+function renderDiagnose(){
+  const g = S.geo;
+  const s = S.geoSamples || [];
+  const out = {};
+  if (s.length){
+    const accs = s.map(function(x){ return x.acc; }).sort(function(a,b){ return a-b; });
+    out.n = s.length; out.best = accs[0]; out.med = accs[Math.floor(accs.length/2)]; out.worst = accs[accs.length-1];
+  }
+  const gcj = g ? wgs2gcj(g.lat, g.lng) : null;
+  const bd = g ? gcj2bd(wgs2gcj(g.lat, g.lng).lat, wgs2gcj(g.lat, g.lng).lng) : null;
+
+  $('#diagMain').innerHTML = g
+    ? '<h4>本次测量</h4>' +
+      '<div class="kv"><span>最优精度</span><b>±' + Math.round(g.acc) + ' 米</b></div>' +
+      '<div class="kv"><span>中位 / 最差</span><b>±' + (out.med != null ? out.med : '?') + ' / ±' + (out.worst != null ? out.worst : '?') + ' 米</b></div>' +
+      '<div class="kv"><span>采样次数</span><b>' + (out.n || 1) + ' 次</b></div>' +
+      '<div class="bar"><i style="width:' + Math.min(100, Math.max(4, (1 - Math.min(g.acc, 200)/200) * 100)) + '%"></i></div>' +
+      '<div class="kv" style="border:0;margin-top:8px"><span>WGS-84（浏览器原生）</span><b style="font-size:11px">' + fmtCoord(g.lat, g.lng) + '</b></div>' +
+      '<div class="kv" style="border:0"><span>GCJ-02（高德/腾讯）</span><b style="font-size:11px">' + fmtCoord(gcj.lat, gcj.lng) + '</b></div>' +
+      '<div class="kv" style="border:0"><span>BD-09（百度）</span><b style="font-size:11px">' + fmtCoord(bd.lat, bd.lng) + '</b></div>'
+    : '<h4>还没拿到定位</h4><div class="diag-note">' + (S.geoErr || '请允许定位后重试。') + '</div>';
+
+  $('#diagEnv').innerHTML = '<h4>环境</h4>' +
+    '<div class="kv"><span>微信内置浏览器</span><b>' + (isWeChat() ? '是' : '否') + '</b></div>' +
+    '<div class="kv"><span>系统</span><b>' + (isIOS() ? 'iOS' : 'Android/桌面') + '</b></div>' +
+    '<div class="kv"><span>安全上下文(https)</span><b>' + (window.isSecureContext ? '是' : '否') + '</b></div>' +
+    '<div class="kv"><span>定位接口</span><b>' + (navigator.geolocation ? '可用' : '不可用') + '</b></div>' +
+    '<div class="kv" style="border:0"><span>UA</span><b style="font-size:10px;max-width:170px;text-align:right;word-break:break-all">' + navigator.userAgent.slice(0, 60) + '…</b></div>';
+
+  let advice = '';
+  if (!g){
+    advice = '拿不到定位：先确认是 https 打开、且已授权。微信内失败时，点右上角「…」→ 在浏览器打开，成功率更高。';
+  } else if (g.acc > 100){
+    advice = '<b>精度很差（±' + Math.round(g.acc) + ' 米）。</b>按顺序排查：<br>1) iOS：设置 → 微信 → 位置 → 选「使用 App 时」并打开「精确位置」；<br>2) 走到室外、靠近窗户，等 10 秒再测；<br>3) 关掉 VPN / 代理再试；<br>4) 微信内置浏览器定位差时，改用系统浏览器打开。';
+  } else if (g.acc > 40){
+    advice = '<b>精度一般（±' + Math.round(g.acc) + ' 米）。</b>多半是室内或高楼遮挡，走到空旷处再测一次通常能到 ±10–20 米。';
+  } else {
+    advice = '<b>精度良好（±' + Math.round(g.acc) + ' 米）。</b>如果打卡位置整体偏了几百米而不是几十米，那不是精度问题，是<b>坐标系统不一致</b>：请用同一台手机去「校准地点」，把中心点定在她实际站立的位置。';
+  }
+  advice += '<br><br>顺便把上面 GCJ-02 那行坐标和高德地图里显示的数字比一下：对得上说明浏览器给的是 GCJ-02，对不上就是 WGS-84（我们会自动兼容）。';
+  $('#diagAdvice').innerHTML = '<h4>怎么办</h4><div class="diag-note">' + advice + '</div>';
+}
+function runDiag(){ S.geo = null; S.geoSamples = []; renderDiagnose(); refreshGeo(); }
+function copyDiag(){
+  const g = S.geo, s = S.geoSamples || [];
+  const accs = s.map(function(x){ return x.acc; }).sort(function(a,b){ return a-b; });
+  const txt = '岛上见 · 定位诊断\n' +
+    '时间: ' + new Date().toLocaleString('zh-CN', { hour12:false }) + '\n' +
+    '精度: ' + (g ? '±' + Math.round(g.acc) + 'm' : '无') + '  样本: ' + s.length + ' 个' +
+    (accs.length ? '  最优 ±' + accs[0] + ' 中位 ±' + accs[Math.floor(accs.length/2)] + ' 最差 ±' + accs[accs.length-1] : '') + '\n' +
+    '坐标(WGS84): ' + (g ? fmtCoord(g.lat, g.lng) : '-') + '\n' +
+    '微信内: ' + (isWeChat() ? '是' : '否') + '  系统: ' + (isIOS() ? 'iOS' : 'Android') + '  https: ' + (window.isSecureContext ? '是' : '否') + '\n' +
+    'UA: ' + navigator.userAgent;
+  copyText(txt, '诊断信息已复制，发给我看看');
+}
+
+/* ============ 添加地点 ============ */
+let placeMode = 'now';
+function renderPlace(){
+  const body = $('#placeBody');
+  document.querySelectorAll('#placeSeg button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.mode === placeMode);
+    b.onclick = function(){ placeMode = b.dataset.mode; renderPlace(); };
+  });
+  if (placeMode === 'now'){
+    const g = S.geo;
+    body.innerHTML =
+      '<div class="field"><span>📍</span><input id="pName" placeholder="给这个地点起个名字（如：楼下便利店）" value=""></div>' +
+      '<div class="card" style="padding:14px;margin-bottom:10px;box-shadow:var(--shs)">' +
+        '<div class="kv"><span>当前定位精度</span><b>' + (g ? '±' + Math.round(g.acc) + ' 米' : '未定位') + '</b></div>' +
+        '<div class="kv" style="border:0"><span>坐标</span><b style="font-size:11px">' + (g ? fmtCoord(g.lat, g.lng) : '—') + '</b></div>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#9AA4B4;line-height:1.7;padding:0 4px 12px">站到那个地方，点下面的按钮，就把当前位置存成打卡点。建议等精度 <b>±20 米内</b> 再保存。</div>';
+    setDock('<button class="btn primary" onclick="savePlaceNow()">用当前位置保存这个地方</button>' +
+      '<button class="btn ghost" style="margin-top:8px;padding:12px;font-size:13px" onclick="refreshGeo();toast(\'正在重新定位…\')">重新定位</button>');
+  } else {
+    body.innerHTML =
+      '<div class="field"><span>📝</span><textarea id="coordIn" rows="3" style="box-shadow:none;padding:0;background:transparent" placeholder="粘贴高德/腾讯/百度地图的分享链接，或直接输入 22.5580,113.6120"></textarea></div>' +
+      '<div class="field"><span>🏷</span><input id="pName2" placeholder="给这个地点起个名字"></div>' +
+      '<div class="field"><span>🌐</span><select id="sysSel"><option value="auto">自动识别坐标系</option><option value="gcj02">高德/腾讯（GCJ-02）</option><option value="bd09">百度（BD-09）</option><option value="wgs84">国际标准（WGS-84）</option></select></div>' +
+      '<div class="tip">支持：uri.amap.com、map.qq.com、map.baidu.com、maps.apple.com 的链接，以及纯文本坐标。百度坐标会自动转换。</div>';
+    setDock('<button class="btn primary" onclick="savePlacePaste()">解析并保存</button>');
+  }
+}
+function savePlaceNow(){
+  const name = ($('#pName') && $('#pName').value || '').trim();
+  if (!name) return toast('先给它起个名字');
+  const g = S.geo;
+  if (!g) { toast('还没定位成功'); refreshGeo(); return; }
+  if (g.acc > 60 && !confirm('当前精度只有 ±' + Math.round(g.acc) + ' 米，建议走到开阔处再存。仍要保存吗？')) return;
+  addPlace({ id: 'p' + Date.now().toString(36), name: name, hint: '自定义 · 精度 ±' + Math.round(g.acc) + 'm', lat: g.lat, lng: g.lng });
+}
+function savePlacePaste(){
+  const raw = ($('#coordIn') && $('#coordIn').value || '').trim();
+  const name = ($('#pName2') && $('#pName2').value || '').trim();
+  if (!raw) return toast('先粘贴坐标或链接');
+  if (!name) return toast('先给它起个名字');
+  let pt = parseCoord(raw);
+  if (!pt) return toast('没解析出坐标，试试直接输入「纬度,经度」');
+  const sel = $('#sysSel') && $('#sysSel').value;
+  if (sel && sel !== 'auto'){
+    const nums = (raw.match(/-?\d{1,3}\.\d{3,}/g) || []).map(Number);
+    if (nums.length >= 2){
+      let a = nums[0], b = nums[1], lat, lng;
+      if (Math.abs(a) > 60){ lng = a; lat = b; } else { lat = a; lng = b; }
+      pt = toWgs({ lat:lat, lng:lng, sys: sel });
+    }
+  }
+  addPlace({ id: 'p' + Date.now().toString(36), name: name, hint: '自定义 · 来自地图选点', lat: pt.lat, lng: pt.lng });
+}
+function addPlace(p){
+  S.places.push(p);
+  S.draft.placeId = p.id;
+  save(); go('new'); toast('已添加「' + p.name + '」');
+}
 function renderMe(){
   $('#meAv').textContent = S.me === 'her' ? '👧' : '🧑';
   $('#meName').textContent = S.names[S.me || 'me'];
   $('#meSub').textContent = S.me === 'her' ? '打卡的人' : '发任务的人';
+  const mc = $('#meCoins'); if (mc) mc.textContent = S.wallet.coins + ' 🪙';
 }
 function calibrate(){
   toast('正在定位，请站在要校准的地点旁…');
-  getGeo().then(function(g){
+  sampleGeo(7).then(function(g){
     if (!g){ toast(S.geoErr || '定位失败，换个开阔处再试'); return; }
     const near = S.places.map(function(x){ return { p:x, d:haversine(g, x) }; }).sort(function(a,b){ return a.d - b.d; })[0];
-    if (!confirm('把你现在的位置设为「' + near.p.name + '」的打卡中心？\n当前距它约 ' + fmtDist(near.d))) return;
+    if (!confirm('把你现在的位置设为「' + near.p.name + '」的打卡中心？\n当前距它约 ' + fmtDist(near.d) + '（离得最近的是它）\n当前精度 ±' + Math.round(g.acc) + ' 米')) return;
     near.p.lat = g.lat; near.p.lng = g.lng; near.p.fixed = true;
     save(); go('home'); toast('已校准「' + near.p.name + '」');
   });
@@ -1005,12 +1398,20 @@ const DEMO_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     S.me = parts[1] || 'me';
     if (parts.indexOf('in') > -1) S.demoOffset = { la: 0.0004, ln: 0.0003 };
     if (!S.tasks.length){
-      S.tasks.push({ id: uid(), placeId:'p4', radius:150, slot:'eve', stars:4, note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', at: Date.now() });
+      S.tasks.push({ id: uid(), placeId:'p4', radius:150, slot:'eve', reward:40, deposit:DEPOSIT, note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', accepted:false, at: Date.now() });
     }
     if (parts.indexOf('done') > -1 && !S.tasks.some(function(x){ return x.status === 'done'; })){
-      S.tasks.push({ id: uid() + 'd', placeId:'p1', radius:150, slot:'morning', stars:5,
-        note:'早上去口岸那边走走，顺便看看船。', status:'done', at: Date.now() - 86400000,
+      S.tasks.push({ id: uid() + 'd', placeId:'p1', radius:150, slot:'morning', reward:30, deposit:DEPOSIT,
+        note:'早上去口岸那边走走，顺便看看船。', status:'done', accepted:true, at: Date.now() - 86400000,
         doneAt: Date.now() - 86400000, photo: DEMO_PHOTO, dist: 62, acc: 8 });
+    }
+    if (parts.indexOf('full') > -1){
+      S.wallet = { coins: 85, frozen: 0, earned: 35 };
+      S.ledger = [
+        { ic:'🏁', t:'完成奖励 · 日出观赏点', s:'今天 19:42', am: 35 },
+        { ic:'🔓', t:'押金退还 · 日出观赏点', s:'今天 19:42', am: 10 },
+        { ic:'🔒', t:'接单押金', s:'日出观赏点 · 19:10', am: -10 }
+      ];
     }
     S.cur = S.tasks[0];
     go(parts[2] || 'home');
