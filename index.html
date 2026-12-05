@@ -651,7 +651,7 @@ function renderHome(){
       return '<div class="tk" onclick="openTask(\'' + t.id + '\')">' +
         '<div class="em">' + emo + '</div><div class="bd">' +
         '<div class="tp"><span class="pill ' + (doneFlag ? 'grey' : (t.accepted ? 'mint' : 'coral')) + '">' + st + '</span>' +
-        '<span style="font-size:12px;font-weight:700;color:#B77808">🪙 ' + t.reward + '</span></div>' +
+        '<span style="font-size:12px;font-weight:700;color:#B77808">+' + t.reward + ' 金币</span></div>' +
         '<h3>' + p.name + '</h3>' +
         '<div class="mt">🕗 ' + dueText(t) + ' · 围栏 ' + t.radius + 'm</div>' +
         (t.note ? '<div class="mt">💬 ' + escapeHtml(t.note) + '</div>' : '') +
@@ -696,7 +696,7 @@ function renderTask(){
   let body = '<h1 style="font-size:22px;letter-spacing:-.7px;line-height:1.3">' + p.name + '</h1>' +
     '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:11px">' +
       '<span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + statePill + '</span>' +
-      '<span class="pill gold">🪙 完成 +' + t.reward + '</span>' +
+      '<span class="pill gold">完成 +' + t.reward + ' 金币</span>' +
       '<span class="pill grey">押 ' + t.deposit + '</span></div>' +
     '<div class="card" style="padding:4px 16px;margin-top:14px">' +
       '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📍</div><div class="tx"><b>' + p.hint + '</b><span>在中心 ' + t.radius + ' 米内打卡' + (t.radius <= 30 ? '（很严，必须走到点上）' : '') + '</span></div></div>' +
@@ -1079,7 +1079,7 @@ function doCheckin(){
   S.ledger.unshift({ ic:'🏁', t:'完成奖励 · ' + p.name, s: timeStr(Date.now()), am: +reward });
   S.ledger.unshift({ ic:'🔓', t:'押金退还 · ' + p.name, s: timeStr(Date.now()), am: +dep });
   save();
-  $('#sLine').innerHTML = '你在 ' + p.name + ' · 距中心 ' + fmtDist(dist) + '<br>' + timeStr(t.doneAt) + ' · 定位精度 ±' + Math.round(g.acc) + ' 米';
+  $('#sLine').innerHTML = '你在 ' + p.name + ' · 距中心 ' + fmtDist(dist) + '<br>' + timeStr(t.doneAt) + ' · 定位精度 ±' + Math.round(g.acc || 0) + ' 米';
   $('#sNote').textContent = t.note ? '「' + t.note + '」' : '今天也好好活动了一下。';
   $('#sGain').innerHTML = '<span>押金退回 +' + dep + '</span><span>奖励 +' + reward + '</span><span>余额 ' + S.wallet.coins + '</span>';
   $('#success').classList.add('show');
