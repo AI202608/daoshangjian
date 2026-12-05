@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#FF6A3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="岛上见">
+<title>岛上见 · 我给你的小任务</title>
+<style>
+:root{
+  --bg:#F3F4F7; --card:#fff; --ink:#141821; --sub:#7A8494; --line:#EBEEF3;
+  --brand:#FF5A36; --brand2:#FF9A3C; --mint:#0FB981; --gold:#F5A524; --sea:#CFE3EE;
+  --r:22px; --sh:0 10px 30px rgba(20,24,33,.07); --shs:0 4px 14px rgba(20,24,33,.06);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  background:#0E1116;color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 600px at 20% 10%,rgba(255,90,54,.20),transparent 60%),radial-gradient(700px 500px at 85% 85%,rgba(15,185,129,.14),transparent 60%),#0E1116}
+.stage{position:relative;z-index:1}
+.phone{
+  position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--bg);
+  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 10px #171B22,0 0 0 11px #2A303A;display:flex;flex-direction:column;
+}
+@media (max-width:560px){
+  body{display:block}
+  .phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+}
+.statusbar{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;position:relative;z-index:30;pointer-events:none}
+.statusbar.sea{color:#fff;background:#2C4A5E}
+.statusbar.coral{color:#fff;background:#FF6A3D}
+.sb-right{display:flex;gap:6px;align-items:center;font-size:11px}
+.sb-bars{display:flex;gap:2px;align-items:flex-end;height:11px}
+.sb-bars i{display:block;width:3px;background:currentColor;border-radius:2px}
+.sb-bars i:nth-child(1){height:4px}.sb-bars i:nth-child(2){height:6px}.sb-bars i:nth-child(3){height:8px}.sb-bars i:nth-child(4){height:11px}
+.battery{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.battery::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:currentColor;border-radius:0 2px 2px 0}
+.battery::before{content:"";position:absolute;inset:1.5px;width:72%;background:currentColor;border-radius:1px}
+
+#app{position:relative;flex:1;min-height:0}
+.screen{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:110px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.screen::-webkit-scrollbar{display:none}
+.btn{border:0;width:100%;padding:16px;border-radius:18px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.975)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px rgba(255,90,54,.32)}
+.btn.ghost{background:#F2F4F8;color:var(--ink)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shs)}
+.muted{color:var(--sub)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600}
+.pill.coral{background:rgba(255,90,54,.1);color:#E8482A}
+.pill.mint{background:rgba(15,185,129,.12);color:#0A9A6B}
+.pill.grey{background:#F1F3F7;color:#7A8494}
+.pill.gold{background:rgba(245,165,36,.15);color:#B77808}
+h1,h2,h3,p{margin:0}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px;margin:22px 0 12px}
+.sec h2{font-size:17px;letter-spacing:-.2px}
+.sec a{font-size:12.5px;color:var(--sub);text-decoration:none}
+
+/* 欢迎 */
+[data-screen="welcome"]{background:linear-gradient(180deg,#2C4A5E 0%,#3E6478 46%,#F3F4F7 46.1%,#F3F4F7 100%)}
+.wel{padding:14px 26px 0;position:relative;z-index:2}
+.wel .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:#fff;letter-spacing:-.4px}
+.wel .logo .mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#FFB03A);display:grid;place-items:center;font-size:15px;box-shadow:0 6px 16px rgba(255,90,54,.35)}
+.wel h1{font-size:31px;line-height:1.25;letter-spacing:-1.1px;color:#fff;margin:26px 0 10px;font-weight:800}
+.wel p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.72);max-width:280px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.who button{
+  background:#fff;border:0;border-radius:22px;padding:22px 14px;font-family:inherit;cursor:pointer;
+  box-shadow:0 14px 30px rgba(20,40,55,.18);text-align:center;transition:transform .15s
+}
+.who button:active{transform:scale(.97)}
+.who .av{width:56px;height:56px;border-radius:20px;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#FFE0C2,#FFB98A)}
+.who b{font-size:15px;display:block}
+.who span{font-size:11px;color:var(--sub);display:block;margin-top:3px}
+.wel-note{font-size:10.5px;color:#9AA4B4;line-height:1.8;padding:18px 4px;text-align:center}
+
+/* 首页 */
+.hero{position:relative;padding:6px 20px 20px;background:linear-gradient(170deg,#FF6A3D,#FF9A45 60%,#FFB35C);border-radius:0 0 30px 30px;color:#fff}
+.hero.sea{background:linear-gradient(170deg,#2C4A5E,#3F7088 70%,#5A8FA3)}
+.hero-top{display:flex;align-items:center;justify-content:space-between}
+.hero h1{font-size:23px;letter-spacing:-.6px;margin-top:14px;font-weight:800;line-height:1.35}
+.hero p{font-size:12.5px;opacity:.8;margin-top:7px;line-height:1.6}
+.av-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:18px;border:0;cursor:pointer}
+.hero-stats{display:flex;gap:8px;margin-top:16px}
+.hs{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px)}
+.hs b{font-size:19px;display:block;letter-spacing:-.4px}
+.hs span{font-size:10px;opacity:.82}
+
+.list{padding:0 20px}
+.tk{display:flex;gap:12px;background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--shs);cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+.tk:active{transform:scale(.985)}
+.tk .em{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(150deg,#FFF1E6,#FFE0CE)}
+.tk .bd{flex:1;min-width:0}
+.tk .tp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.tk h3{font-size:14.5px;font-weight:700;letter-spacing:-.2px;margin:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .mt{font-size:11.5px;color:var(--sub);line-height:1.7;display:flex;gap:5px;align-items:center}
+.tk .ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed #EEF0F5}
+.stars{color:var(--gold);letter-spacing:1px;font-size:12px}
+.empty{padding:40px 24px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.9}
+
+/* 地图 */
+.mapbox{margin:0 20px;border-radius:24px;overflow:hidden;box-shadow:0 14px 30px rgba(20,40,55,.14);position:relative;background:#CFE3EE}
+.mapbox svg{display:block;width:100%;height:auto}
+.map-tag{position:absolute;left:12px;top:12px;background:rgba(20,24,33,.72);color:#fff;font-size:10.5px;padding:5px 9px;border-radius:9px;backdrop-filter:blur(8px);font-weight:600}
+.map-tag.bad{background:rgba(224,56,44,.92)}
+
+/* 大任务卡（她的首页） */
+.big{margin:0 20px 14px;background:#fff;border-radius:26px;padding:18px;box-shadow:0 16px 32px rgba(20,24,33,.10);cursor:pointer}
+.big .row{display:flex;align-items:flex-start;gap:12px}
+.big .em{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:24px;background:linear-gradient(150deg,#FFF1E6,#FFD9C2)}
+.big h3{font-size:17px;letter-spacing:-.3px;line-height:1.35}
+.big .sub{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.7}
+.note{margin-top:13px;background:#FFF8F4;border-left:3px solid #FFB98A;border-radius:0 12px 12px 0;padding:10px 12px;font-size:12px;color:#8A5B45;line-height:1.7}
+.big .go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:13px;border-top:1px solid #F2F4F8}
+.dist{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#E8482A}
+.dist.ok{color:#0A9A6B}
+
+/* 发布 */
+.head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:6px 16px 12px;background:linear-gradient(180deg,var(--bg) 62%,rgba(243,244,247,0))}
+.rb{width:36px;height:36px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;font-size:16px;box-shadow:var(--shs);cursor:pointer;color:var(--ink);font-family:inherit}
+.form{padding:2px 20px 0}
+.form h2{font-size:24px;letter-spacing:-.9px;margin:10px 0 6px}
+.form .sub{font-size:12.5px;color:var(--sub);line-height:1.65;margin-bottom:16px}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pl{padding:13px;border-radius:16px;background:#fff;border:1.5px solid transparent;box-shadow:var(--shs);cursor:pointer;font-family:inherit;text-align:left}
+.pl.on{border-color:var(--brand);background:#FFF6F2}
+.pl b{font-size:12.5px;display:block;line-height:1.4}
+.pl span{font-size:10px;color:var(--sub);display:block;margin-top:3px}
+.pl.on b{color:#E8482A}
+.slider{background:#fff;border-radius:20px;padding:15px;box-shadow:var(--shs);margin-top:12px}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.slider .top b{font-size:13px}
+.slider .top em{font-style:normal;font-size:19px;font-weight:800;color:var(--brand)}
+.slider .top em small{font-size:11px;font-weight:600;margin-left:2px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;outline:0;background:linear-gradient(90deg,var(--brand) var(--p,40%),#EDEFF4 var(--p,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 4px 10px rgba(255,90,54,.35)}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:#AEB6C3;margin-top:9px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{padding:13px;border-radius:15px;background:#fff;border:1.5px solid transparent;box-shadow:var(--shs);cursor:pointer;font-family:inherit;text-align:left}
+.opt.on{border-color:var(--brand);background:#FFF6F2}
+.opt b{font-size:13px;display:block}
+.opt span{font-size:10.5px;color:var(--sub);display:block;margin-top:2px}
+.opt.on b{color:#E8482A}
+textarea{width:100%;border:0;outline:0;resize:none;font-family:inherit;font-size:13.5px;line-height:1.7;background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shs);color:var(--ink)}
+textarea::placeholder{color:#B9C1CD}
+.star-pick{display:flex;gap:8px;background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shs);align-items:center;justify-content:space-between}
+.star-pick .ss{display:flex;gap:6px;font-size:26px;cursor:pointer}
+.star-pick .ss span{opacity:.22;transition:.15s}
+.star-pick .ss span.on{opacity:1;transform:scale(1.06)}
+.tip{font-size:11px;color:#AEB6C3;line-height:1.65;padding:10px 4px 0}
+
+/* 底栏 */
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:35;display:none;padding:14px 20px calc(14px + var(--sb));background:#F4F5F8;border-top:1px solid rgba(20,24,33,.06);box-shadow:0 -8px 24px rgba(20,24,33,.05)}
+.dock.show{display:block}
+.dock .line{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:9px}
+
+/* 打卡 */
+.ring-wrap{display:flex;align-items:center;justify-content:center;padding:6px 20px 0}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .mid b{font-size:25px;letter-spacing:-1px;display:block;line-height:1.1}
+.ring .mid span{font-size:10.5px;color:var(--sub)}
+.checks{background:#fff;border-radius:20px;margin:16px 20px 0;padding:4px 16px;box-shadow:var(--shs)}
+.ck{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #F2F4F8;font-size:12.5px}
+.ck:last-child{border-bottom:0}
+.ck .st{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:0 0 20px;background:#F1F3F7;color:#AEB6C3}
+.ck.ok .st{background:rgba(15,185,129,.14);color:#0A9A6B}
+.ck.bad .st{background:rgba(255,59,48,.12);color:#E0382C}
+.ck .tx b{display:block}
+.ck .tx span{font-size:10.5px;color:var(--sub)}
+.shot{margin:16px 20px 0;border-radius:20px;height:140px;background:#12151C;position:relative;overflow:hidden;display:grid;place-items:center;cursor:pointer;border:1px dashed rgba(255,255,255,.25)}
+.shot.has{border-style:solid;border-color:transparent}
+.shot .frame{position:absolute;inset:14px;border:1px dashed rgba(255,255,255,.22);border-radius:12px}
+.shot .hint{color:rgba(255,255,255,.55);font-size:12px;text-align:center;z-index:2}
+.shot .hint b{display:block;font-size:24px;margin-bottom:6px;color:rgba(255,255,255,.8)}
+.shot.has .hint{display:none}
+.wm{position:absolute;left:10px;bottom:10px;z-index:3;color:#fff;font-size:9px;line-height:1.5;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.warn{margin:12px 20px 0;background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.22);color:#C8342A;border-radius:14px;padding:12px 14px;font-size:11.5px;line-height:1.6;display:none}
+.warn.show{display:block}
+.link{text-align:center;font-size:11px;color:#9AA4B4;text-decoration:underline;padding:16px 0;cursor:pointer}
+
+/* 相册 */
+.tl{padding:0 20px}
+.tl-item{margin-bottom:14px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shs)}
+.tl-item img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.tl-body{padding:13px 15px}
+.tl-body h4{margin:0;font-size:14px}
+.tl-body .m{font-size:11px;color:var(--sub);margin-top:5px;line-height:1.7}
+.tl-body .n{margin-top:9px;font-size:11.5px;color:#8A5B45;background:#FFF8F4;border-radius:10px;padding:8px 10px}
+
+/* 我的 */
+.mcard{display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:18px;box-shadow:var(--shs)}
+.mav{width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,#FFE0C2,#FFB98A);display:grid;place-items:center;font-size:26px}
+.menu{background:#fff;border-radius:20px;margin-top:12px;padding:0 16px;box-shadow:var(--shs)}
+.mi{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #F2F4F8;font-size:13.5px;cursor:pointer}
+.mi:last-child{border-bottom:0}
+.mi .ic{width:30px;height:30px;border-radius:10px;background:#F5F6FA;display:grid;place-items:center;font-size:14px}
+.mi .ar{margin-left:auto;color:#C9D0DB}
+.mi small{color:#AEB6C3;font-size:11px;margin-left:auto}
+
+/* 覆盖层 */
+.toast{position:absolute;left:50%;top:70px;transform:translate(-50%,-14px);z-index:80;background:rgba(20,24,33,.92);color:#fff;font-size:12.5px;padding:11px 17px;border-radius:14px;opacity:0;transition:.28s;pointer-events:none;max-width:84%;text-align:center;line-height:1.5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:absolute;inset:0;z-index:75;background:rgba(14,17,22,.6);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:24px;padding:18px;width:100%;max-width:320px;text-align:center}
+.modal img{width:100%;border-radius:14px;display:block}
+.modal p{font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.7}
+.success{position:absolute;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;padding:36px;text-align:center;color:#fff;background:linear-gradient(165deg,#FF6A3D,#FF9E45 60%,#FFC15E)}
+.success.show{display:flex;animation:fade .3s}
+.success .ring2{width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:40px;margin-bottom:18px;box-shadow:0 0 0 12px rgba(255,255,255,.12);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.success h2{font-size:25px;letter-spacing:-.7px;margin-bottom:8px}
+.success p{font-size:12.5px;opacity:.88;line-height:1.75}
+.success .qt{margin:20px 0 24px;font-size:13px;opacity:.95;background:rgba(255,255,255,.15);border-radius:14px;padding:12px 16px;line-height:1.7}
+@keyframes up{from{transform:translateY(60px)}to{transform:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+  <div class="statusbar" id="statusbar"><span>9:41</span><div class="sb-right"><div class="sb-bars"><i></i><i></i><i></i><i></i></div><span style="font-size:10px;font-weight:700">5G</span><div class="battery"></div></div></div>
+
+  <main id="app">
+
+    <!-- 选身份 -->
+    <section class="screen active" data-screen="welcome">
+      <div class="wel">
+        <div class="logo"><div class="mark">🏝</div>岛上见</div>
+        <h1>我在这座岛上<br>给你留了点小事</h1>
+        <p>走到那个地方，拍一张照片。<br>不用交押金，也没有排行榜——只有你和我。</p>
+        <div class="who">
+          <button onclick="pickWho('me')"><div class="av">🧑</div><b>我是我</b><span>发任务的那个人</span></button>
+          <button onclick="pickWho('her')"><div class="av">👧</div><b>我是宝宝</b><span>去打卡的那个人</span></button>
+        </div>
+        <div class="wel-note">数据只存在你自己的手机里<br>任务靠微信发链接传递，没有服务器、没有账号</div>
+      </div>
+    </section>
+
+    <!-- 首页 -->
+    <section class="screen" data-screen="home">
+      <div class="hero" id="hero"><div class="hero-top"><div style="font-size:12px;opacity:.85" id="today"></div><button class="av-btn" onclick="go('me')" id="heroAv">🧑</button></div>
+        <h1 id="heroTitle">今天给她留点什么</h1>
+        <p id="heroSub"></p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div id="homeMapWrap" class="mapbox" style="margin-top:-26px"></div>
+      <div class="sec"><h2 id="listTitle">我留的任务</h2><a onclick="go('album')">相册 ›</a></div>
+      <div class="list" id="taskList"></div>
+    </section>
+
+    <!-- 任务详情 -->
+    <section class="screen" data-screen="task">
+      <div class="head"><button class="rb" onclick="go('home')">‹</button><div style="font-size:15px;font-weight:700">任务</div><button class="rb" style="margin-left:auto" id="shareBtn">↗</button></div>
+      <div class="mapbox" style="margin-top:2px"><div id="taskMap"></div><div class="map-tag" id="taskMapTag"></div></div>
+      <div style="padding:18px 20px 0" id="taskBody"></div>
+    </section>
+
+    <!-- 发布 -->
+    <section class="screen" data-screen="new">
+      <div class="head"><button class="rb" onclick="go('home')">✕</button><div style="font-size:15px;font-weight:700">留一个任务</div></div>
+      <div class="form" id="formBody"></div>
+    </section>
+
+    <!-- 打卡 -->
+    <section class="screen" data-screen="checkin">
+      <div class="head"><button class="rb" onclick="go('task')">‹</button><div style="font-size:15px;font-weight:700">到地方了</div></div>
+      <div class="mapbox"><div id="ciMap"></div><div class="map-tag" id="ciTag">正在定位…</div></div>
+      <div class="ring-wrap"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E7EBF1" stroke-width="9"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#FF5A36" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/></svg><div class="mid"><b id="ringNum">—</b><span id="ringTxt">距离</span></div></div></div>
+      <div class="checks" id="checks"></div>
+      <div class="warn" id="ciWarn"></div>
+      <div class="shot" id="shot" onclick="pickPhoto()"><div class="frame"></div><div class="hint"><b>📷</b>拍一张现场照片</div><div class="wm" id="wm" style="display:none"></div></div>
+      <div class="like-start link" onclick="retryGeo()">定位不准？重新定位</div>
+      <input type="file" accept="image/*" capture="environment" id="fileIn" style="display:none">
+    </section>
+
+    <!-- 相册 -->
+    <section class="screen" data-screen="album">
+      <div class="head"><button class="rb" onclick="go('home')">‹</button><div style="font-size:15px;font-weight:700">你走过的</div></div>
+      <div class="tl" id="albumList"></div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="screen" data-screen="me">
+      <div class="head"><button class="rb" onclick="go('home')">‹</button><div style="font-size:15px;font-weight:700">设置</div></div>
+      <div style="padding:0 20px">
+        <div class="mcard"><div class="mav" id="meAv">🧑</div><div style="flex:1"><h3 style="font-size:17px" id="meName">我</h3><div style="font-size:11px;color:#AEB6C3;margin-top:3px" id="meSub">当前身份</div></div><button class="pill mint" onclick="switchWho()" style="border:0;font-family:inherit">切换</button></div>
+        <div class="menu">
+          <div class="mi" onclick="calibrate()"><div class="ic">📍</div>校准 5 个地点<small></small></div>
+          <div class="mi" onclick="exportData()"><div class="ic">📤</div>导出我的数据<small></small></div>
+          <div class="mi" onclick="importData()"><div class="ic">📥</div>从备份恢复<small></small></div>
+          <div class="mi" onclick="resetAll()"><div class="ic">🧹</div>清空所有记录<small></small></div>
+        </div>
+        <div class="tip" style="padding-top:18px">「岛上见」没有服务器：任务通过微信发链接，照片只留在她手机里。<br>换手机前记得先「导出我的数据」。</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="dock" id="dock"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+  <div class="success" id="success">
+    <div class="ring2">✓</div>
+    <h2>打卡完成</h2>
+    <p id="sLine"></p>
+    <div class="qt" id="sNote"></div>
+    <button class="btn" style="background:#fff;color:#E8482A;max-width:240px" onclick="afterSuccess()">保存打卡卡片</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ============ 基础 ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const KEY = 'daoshangjian.v1';
+
+const SEED_PLACES = [
+  { id:'p1', name:'中山客运口岸', hint:'东汇路 66 号 · 新客运口岸', lat:22.5555, lng:113.5905, fixed:false },
+  { id:'p2', name:'曦湾府 6 栋', hint:'楼下 · 家门口', lat:22.5480, lng:113.5870, fixed:false },
+  { id:'p3', name:'行修电子', hint:'公司 · 打卡上班', lat:22.5520, lng:113.5980, fixed:false },
+  { id:'p4', name:'日出观赏点', hint:'东临路滨海步道 · 深中通道旁', lat:22.5580, lng:113.6120, fixed:false },
+  { id:'p5', name:'生命科学园', hint:'园区 · 散步好去处', lat:22.5465, lng:113.5955, fixed:false }
+];
+
+const SLOTS = [
+  { id:'any',    name:'今天之内',  sub:'随时都可以' },
+  { id:'morning',name:'早上',      sub:'6:00–9:00' },
+  { id:'noon',   name:'中午',      sub:'11:00–14:00' },
+  { id:'eve',    name:'傍晚',      sub:'17:00–20:00' },
+  { id:'night',  name:'晚上',      sub:'20:00–23:00' }
+];
+
+let S = {
+  me: null,                  // 'me' | 'her'
+  names: { me:'我', her:'宝宝' },
+  places: JSON.parse(JSON.stringify(SEED_PLACES)),
+  tasks: [],
+  geo: null,                 // {lat,lng,acc,at}
+  geoErr: null,
+  cur: null,                 // 当前任务
+  draft: { placeId:'p4', radius:150, slot:'any', day:'today', note:'', stars:3 },
+  photo: null,               // dataURL
+  demo: false
+};
+
+function save(){
+  localStorage.setItem(KEY, JSON.stringify({ me:S.me, names:S.names, places:S.places, tasks:S.tasks }));
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.names) S.names = d.names;
+    if(d.places && d.places.length) S.places = d.places;
+    if(d.tasks) S.tasks = d.tasks;
+    if(d.me) S.me = d.me;
+  }catch(e){}
+}
+
+/* ============ 工具 ============ */
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function dayStr(d){ return (d.getMonth()+1) + '月' + d.getDate() + '日'; }
+function timeStr(ts){ const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function haversine(a, b){
+  const R = 6371000, toR = Math.PI/180;
+  const dLat = (b.lat - a.lat) * toR, dLng = (b.lng - a.lng) * toR;
+  const x = Math.sin(dLat/2)**2 + Math.cos(a.lat*toR) * Math.cos(b.lat*toR) * Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function fmtDist(m){
+  if (m == null) return '—';
+  if (m < 1000) return Math.round(m) + ' 米';
+  return (m/1000).toFixed(1) + ' 公里';
+}
+function stars(n){ return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5-n)); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function place(id){ return S.places.find(p => p.id === id) || S.places[0]; }
+
+function slotRange(slotId){
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const map = { morning:[6,9], noon:[11,14], eve:[17,20], night:[20,23], any:[0,23] };
+  const r = map[slotId] || map.any;
+  const s = new Date(base); s.setHours(r[0], 0, 0, 0);
+  const e = new Date(base); e.setHours(r[1], 59, 59, 0);
+  return [s.getTime(), e.getTime()];
+}
+function dueText(t){
+  const [a, b] = slotRange(t.slot);
+  const d = new Date(t.day === 'tomorrow' ? Date.now() + 86400000 : Date.now());
+  return dayStr(d) + ' ' + pad(new Date(a).getHours()) + ':00–' + pad(new Date(b).getHours()) + ':00';
+}
+
+/* ============ 地图（示意图，海域+岛+桥） ============ */
+function islandSVG(opts){
+  opts = opts || {};
+  const W = 336, H = 190;
+  const LAT0 = 22.538, LAT1 = 22.572, LNG0 = 113.572, LNG1 = 113.620;
+  const px = lng => 18 + (lng - LNG0) / (LNG1 - LNG0) * (W - 36);
+  const py = lat => 12 + (LAT1 - lat) / (LAT1 - LAT0) * (H - 24);
+
+  const focus = opts.focus;
+  let pins = '';
+  (opts.pins || []).forEach(function(p){
+    const x = px(p.lng), y = py(p.lat), on = focus && p.id === focus.id;
+    pins += '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')">' +
+      (on ? '<circle r="16" fill="#FF5A36" opacity=".13"/>' : '') +
+      '<circle r="' + (on ? 11 : 9) + '" fill="#fff" opacity=".96"/>' +
+      '<text y="4" text-anchor="middle" font-size="' + (on ? 11 : 9) + '">' + (p.icon || '📍') + '</text></g>';
+  });
+
+  let ring = '';
+  if (focus){
+    const cx = px(focus.lng), cy = py(focus.lat);
+    const rr = Math.min(46, Math.max(16, focus.radius * 0.13));
+    ring = '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="#FF5A36" fill-opacity=".13" stroke="#FF5A36" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+           '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="#FF5A36" stroke="#fff" stroke-width="3"/>';
+  }
+  let user = '';
+  if (opts.user){
+    user = '<g transform="translate(' + px(opts.user.lng).toFixed(1) + ',' + py(opts.user.lat).toFixed(1) + ')">' +
+      '<circle r="13" fill="#1B7FF5" opacity=".16"/><circle r="6.5" fill="#1B7FF5" stroke="#fff" stroke-width="2.6"/></g>';
+  }
+
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice">' +
+    '<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#D9E9F2"/><stop offset="1" stop-color="#BED8E6"/></linearGradient>' +
+      '<linearGradient id="land" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#EAF0E4"/><stop offset="1" stop-color="#DDE7D6"/></linearGradient></defs>' +
+    '<rect width="' + W + '" height="' + H + '" fill="url(#sea)"/>' +
+    '<path d="M-10 30 Q 40 18 82 26 T 168 20 T 262 26 L 300 40 Q 270 78 232 96 Q 196 118 152 128 Q 110 138 74 128 Q 40 118 26 92 Q 8 60 -10 30 Z" fill="url(#land)" opacity=".98"/>' +
+    '<path d="M-10 150 Q 60 160 120 154 T 260 162 L 344 156" stroke="#CBDFEC" stroke-width="10" fill="none" opacity=".7"/>' +
+    '<g stroke="#B9CDDC" stroke-width="1.6" fill="none" opacity=".8">' +
+      '<path d="M120 44 Q 170 54 210 44"/><path d="M96 82 Q 160 92 226 80"/></g>' +
+    '<g stroke="#9FB7C7" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55">' +
+      '<path d="M300 96 L 344 84"/><path d="M300 100 L 344 92"/></g>' +
+    ring + pins + user +
+    '<text x="' + W + '" y="' + (H - 6) + '" text-anchor="end" font-size="8" fill="#7C93A3" opacity=".85">深中通道 ↗</text>' +
+    '</svg>';
+}
+
+/* ============ 路由 ============ */
+function go(name){
+  S.screen = name;
+  document.querySelectorAll('.screen').forEach(function(el){ el.classList.toggle('active', el.dataset.screen === name); });
+  const sb = $('#statusbar');
+  sb.classList.remove('sea', 'coral');
+  if (name === 'welcome') sb.classList.add('sea');
+  if (name === 'home') sb.classList.add(S.me === 'her' ? 'sea' : 'coral');
+  setDock('');
+  if (name === 'home') renderHome();
+  if (name === 'task') renderTask();
+  if (name === 'new') renderForm();
+  if (name === 'checkin'){ renderCheckin(); if (!S.geo) refreshGeo(); }
+  if (name === 'album') renderAlbum();
+  if (name === 'me') renderMe();
+  const el = document.querySelector('[data-screen="' + name + '"]');
+  if (el) el.scrollTop = 0;
+}
+function setDock(html){
+  const d = $('#dock');
+  if (html){ d.innerHTML = html; d.classList.add('show'); }
+  else { d.innerHTML = ''; d.classList.remove('show'); }
+}
+function toast(m){
+  const t = $('#toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+/* ============ 身份 ============ */
+function pickWho(who){
+  S.me = who; save();
+  if (who === 'her' && !S.tasks.length && !location.hash) {
+    S.tasks.push(makeSample());
+    save();
+  }
+  go('home');
+}
+function switchWho(){
+  S.me = S.me === 'me' ? 'her' : 'me';
+  save(); renderMe(); renderHome();
+  toast('已切换为「' + S.names[S.me] + '」视角');
+}
+function makeSample(){
+  return { id: uid(), placeId:'p4', radius:150, slot:'eve', day:'today', stars:4,
+    note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', by:'me', at:Date.now() };
+}
+
+/* ============ 首页 ============ */
+function renderHome(){
+  if (!S.me) { go('welcome'); return; }
+  const her = S.me === 'her';
+  $('#statusbar').classList.toggle('sea', her);
+  $('#hero').classList.toggle('sea', her);
+  $('#heroAv').textContent = her ? '👧' : '🧑';
+  $('#today').textContent = dayStr(new Date()) + ' · ' + ['周日','周一','周二','周三','周四','周五','周六'][new Date().getDay()];
+
+  const open = S.tasks.filter(t => t.status === 'open');
+  const done = S.tasks.filter(t => t.status === 'done');
+  const streak = streakDays();
+
+  if (her){
+    $('#heroTitle').textContent = open.length ? 'TA 给你留了 ' + open.length + ' 个小任务' : '今天还没有任务';
+    $('#heroSub').textContent = open.length ? '走到地方，拍张照就好' : '给 TA 发个消息撒个娇试试？';
+    $('#heroStats').innerHTML =
+      '<div class="hs"><b>' + done.length + '</b><span>已完成</span></div>' +
+      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>' +
+      '<div class="hs"><b>' + totalStars() + '</b><span>累计星星</span></div>';
+    $('#listTitle').textContent = '待我出发';
+    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : 'p4') }) +
+      '<div class="map-tag">马鞍岛 · ' + S.places.length + ' 个地方</div>';
+  } else {
+    $('#heroTitle').textContent = open.length ? '还有 ' + open.length + ' 个在等她' : '今天给她留点什么？';
+    $('#heroSub').textContent = open.length ? '她完成时会带着照片回来' : '选一个地方，写一句话，交给她';
+    $('#heroStats').innerHTML =
+      '<div class="hs"><b>' + done.length + '</b><span>她的打卡</span></div>' +
+      '<div class="hs"><b>' + streak + '</b><span>连续天数</span></div>' +
+      '<div class="hs"><b>' + totalStars() + '</b><span>她攒的星</span></div>';
+    $('#listTitle').textContent = '我留的任务';
+    $('#homeMapWrap').innerHTML = islandSVG({ pins: S.places.map(function(p,i){ return Object.assign({icon:['⛴','🏠','🏢','🌅','🔬'][i] || '📍'}, p); }), focus: place(open[0] ? open[0].placeId : 'p4') }) +
+      '<div class="map-tag">马鞍岛 · ' + S.places.length + ' 个地方</div>';
+  }
+
+  const show = S.tasks.slice().sort(function(a,b){ return (a.status === 'done') - (b.status === 'done') || b.at - a.at; });
+  if (!show.length){
+    $('#taskList').innerHTML = '<div class="empty">还没有任务。<br>' + (her ? '等 TA 发给你吧' : '点下面的按钮，留一个') + '</div>';
+  } else {
+    $('#taskList').innerHTML = show.map(function(t){
+      const p = place(t.placeId);
+      const doneFlag = t.status === 'done';
+      const emo = ['⛴','🏠','🏢','🌅','🔬'][S.places.findIndex(x => x.id === t.placeId)] || '📍';
+      return '<div class="tk" onclick="openTask(\'' + t.id + '\')">' +
+        '<div class="em">' + emo + '</div><div class="bd">' +
+        '<div class="tp"><span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + (doneFlag ? '已完成' : '待出发') + '</span>' +
+        '<span class="stars">' + stars(t.stars) + '</span></div>' +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="mt">🕗 ' + dueText(t) + ' · 围栏 ' + t.radius + 'm</div>' +
+        (t.note ? '<div class="mt">💬 ' + escapeHtml(t.note) + '</div>' : '') +
+        '<div class="ft"><span style="font-size:11px;color:#AEB6C3">' + (doneFlag ? '完成于 ' + timeStr(t.doneAt) : '还没人打卡') + '</span>' +
+        '<span style="font-size:11.5px;font-weight:700;color:' + (doneFlag ? '#0A9A6B' : '#E8482A') + '">' + (doneFlag ? '看照片' : (her ? '出发 ›' : '详情 ›')) + '</span></div>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  if (her) setDock('');
+  else setDock('<button class="btn primary" onclick="go(\'new\')">＋ 给她留一个任务</button>');
+}
+
+function totalStars(){ return S.tasks.filter(t => t.status === 'done').reduce(function(s,t){ return s + t.stars; }, 0); }
+function streakDays(){
+  const done = S.tasks.filter(t => t.status === 'done').map(function(t){ return new Date(t.doneAt).toDateString(); });
+  const set = Array.from(new Set(done));
+  let n = 0, d = new Date();
+  while (set.indexOf(d.toDateString()) > -1){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+/* ============ 任务详情 ============ */
+function openTask(id){
+  S.cur = S.tasks.find(t => t.id === id);
+  if (!S.cur) return;
+  go('task');
+}
+function renderTask(){
+  const t = S.cur; if (!t) return go('home');
+  const p = place(t.placeId);
+  const her = S.me === 'her';
+  const doneFlag = t.status === 'done';
+  $('#taskMap').innerHTML = islandSVG({ pins:[Object.assign({ icon:'📍' }, p)], focus: Object.assign({ radius:t.radius }, p) });
+  $('#taskMapTag').textContent = p.name + ' · ' + t.radius + ' 米内';
+
+  let body = '<h1 style="font-size:22px;letter-spacing:-.7px;line-height:1.3">' + p.name + '</h1>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:11px">' +
+      '<span class="pill ' + (doneFlag ? 'grey' : 'coral') + '">' + (doneFlag ? '已完成 ' + timeStr(t.doneAt) : '待出发') + '</span>' +
+      '<span class="pill gold">' + stars(t.stars) + '</span></div>' +
+    '<div class="card" style="padding:4px 16px;margin-top:14px">' +
+      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📍</div><div class="tx"><b>' + p.hint + '</b><span>在中心 ' + t.radius + ' 米内打卡</span></div></div>' +
+      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">🕗</div><div class="tx"><b>' + dueText(t) + '</b><span>其它时间也可以，只是没那么应景</span></div></div>' +
+      '<div class="ck"><div class="st" style="background:#F5F6FA;color:#7A8494">📷</div><div class="tx"><b>拍一张现场照片</b><span>照片带时间和坐标，只存在你手机里</span></div></div>' +
+    '</div>';
+  if (t.note) body += '<div class="note" style="margin-top:14px">「' + escapeHtml(t.note) + '」<div style="font-size:10.5px;color:#B08D7C;margin-top:6px">—— 我</div></div>';
+  if (doneFlag && t.photo) body += '<img src="' + t.photo + '" style="width:100%;border-radius:18px;margin-top:14px;display:block">';
+  if (doneFlag) body += '<div class="tip">已完成 · 距离目标 ' + fmtDist(t.dist) + ' · 定位精度 ±' + Math.round(t.acc || 0) + ' 米</div>';
+  $('#taskBody').innerHTML = body;
+
+  if (doneFlag){
+    setDock(her
+      ? '<button class="btn ghost" onclick="go(\'album\')">看看我都去过哪儿</button>'
+      : '<button class="btn primary" onclick="saveCard(\'' + t.id + '\')">生成打卡卡片 / 保存</button>');
+  } else if (her){
+    setDock('<div class="line"><span>到地方就能打卡</span><span>' + p.name + '</span></div><button class="btn primary" onclick="go(\'checkin\')">出发去打卡</button>');
+  } else {
+    setDock('<div class="line"><span>把这个任务发给她</span><span>微信里打开即可</span></div>' +
+      '<button class="btn primary" onclick="shareTask(\'' + t.id + '\')">复制 / 分享任务链接</button>');
+  }
+  $('#shareBtn').onclick = function(){ shareTask(t.id); };
+}
+
+/* ============ 发布 ============ */
+function renderForm(){
+  const d = S.draft;
+  const emos = ['⛴','🏠','🏢','🌅','🔬'];
+  $('#formBody').innerHTML =
+    '<h2>去哪儿？</h2><div class="sub">选一个地方，再定一个范围。范围小一点更有"她真的去了"的感觉。</div>' +
+    '<div class="places">' + S.places.map(function(p,i){
+      return '<button class="pl ' + (d.placeId === p.id ? 'on' : '') + '" data-place="' + p.id + '"><b>' + emos[i] + ' ' + p.name + '</b><span>' + p.hint + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="slider" style="margin-top:12px"><div class="top"><b>围栏半径</b><em>' + d.radius + '<small>米</small></em></div>' +
+      '<input type="range" id="rRange" min="50" max="500" step="10" value="' + d.radius + '" style="--p:' + ((d.radius-50)/4.5) + '%">' +
+      '<div class="scale"><span>50m 精确</span><span>150m 适中</span><span>500m 宽松</span></div></div>' +
+    '<h2 style="margin-top:22px">什么时候？</h2><div class="sub">不设硬性截止——错过了也能补，只是没那么应景。</div>' +
+    '<div class="opts">' + SLOTS.map(function(s){
+      return '<button class="opt ' + (d.slot === s.id ? 'on' : '') + '" data-slot="' + s.id + '"><b>' + s.name + '</b><span>' + s.sub + '</span></button>';
+    }).join('') + '</div>' +
+    '<h2 style="margin-top:22px">想对她说</h2><div class="sub">一句话就好，别写作文。</div>' +
+    '<textarea id="noteIn" rows="3" placeholder="例如：今天风大，去海边替我看看桥。">' + escapeHtml(d.note) + '</textarea>' +
+    '<div class="star-pick" style="margin-top:12px"><b style="font-size:13px">这件事值几颗星</b>' +
+      '<div class="ss" id="starPick">' + [1,2,3,4,5].map(function(n){ return '<span data-star="' + n + '" class="' + (n <= d.stars ? 'on' : '') + '">★</span>'; }).join('') + '</div></div>' +
+    '<div class="tip">星星只是记分，真正的奖励由你在现实里给。</div>';
+
+  document.querySelectorAll('[data-place]').forEach(function(b){ b.onclick = function(){ d.placeId = b.dataset.place; renderForm(); }; });
+  document.querySelectorAll('[data-slot]').forEach(function(b){ b.onclick = function(){ d.slot = b.dataset.slot; renderForm(); }; });
+  document.querySelectorAll('[data-star]').forEach(function(b){ b.onclick = function(){ d.stars = +b.dataset.star; renderForm(); }; });
+  const noteIn = $('#noteIn');
+  noteIn.oninput = function(){ d.note = noteIn.value; };
+  const rr = $('#rRange');
+  rr.oninput = function(e){
+    d.radius = +e.target.value;
+    e.target.style.setProperty('--p', ((d.radius-50)/4.5) + '%');
+    $('#formBody .top em').innerHTML = d.radius + '<small>米</small>';
+  };
+
+  setDock('<button class="btn primary" onclick="publish()">留给她</button>');
+}
+function publish(){
+  const d = S.draft;
+  const t = { id: uid(), placeId:d.placeId, radius:d.radius, slot:d.slot, day:'today', stars:d.stars, note:d.note.trim(), status:'open', at:Date.now() };
+  S.tasks.push(t); save();
+  S.cur = t;
+  S.draft = { placeId:'p4', radius:150, slot:'any', day:'today', note:'', stars:3 };
+  go('task');
+  toast('已留给她 · 点右上角发给她');
+}
+
+/* ============ 分享链接 ============ */
+function b64e(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64d(str){
+  const s = str.replace(/-/g,'+').replace(/_/g,'/');
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+function shareTask(id){
+  const t = S.tasks.find(x => x.id === id); if (!t) return;
+  const p = place(t.placeId);
+  const payload = { t:t.id, p:t.placeId, n:t.stars, r:t.radius, s:t.slot, d:t.note, pl:p.name, la:p.lat, ln:p.lng, h:p.hint };
+  const url = location.origin + location.pathname + '#t=' + b64e(payload);
+  const text = '「岛上见」你在马鞍岛有个任务：' + p.name + '\n' + (t.note ? '“' + t.note + '”\n' : '') + '打开链接收下：' + url;
+  copyText(text, '任务链接已复制，粘贴到微信发给她');
+}
+
+/* ============ 收任务（打开链接） ============ */
+function importFromHash(){
+  const h = location.hash.replace(/^#/, '');
+  if (h.indexOf('t=') !== 0) return false;
+  try{
+    const d = b64d(h.slice(2));
+    if (!d || !d.pl) return false;
+    if (S.tasks.some(x => x.id === d.t)) { toast('这个任务你已经收过了'); S.cur = S.tasks.find(x => x.id === d.t); go('task'); return true; }
+    const p = { id:d.p, name:d.pl, hint:d.h || '', lat:d.la, lng:d.ln, fixed:false };
+    if (!S.places.some(x => x.id === p.id)) S.places.push(p);
+    S.tasks.push({ id:d.t, placeId:d.p, radius:d.r, slot:d.s || 'any', day:'today', stars:d.n || 3, note:d.d || '', status:'open', at:Date.now(), by:'me' });
+    S.me = 'her'; S.cur = S.tasks[S.tasks.length - 1];
+    save();
+    try { history.replaceState(null, '', location.pathname); } catch(e){ location.hash = ''; }
+    go('task');
+    toast('收到一个任务');
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ============ 定位 ============ */
+function getGeo(){
+  return new Promise(function(resolve){
+    if (S.demo){
+      const p = place(S.cur ? S.cur.placeId : S.draft.placeId);
+      const jitter = S.demoOffset || { la:0.0016, ln:0.0012 };
+      resolve({ lat: p.lat + jitter.la, lng: p.lng + jitter.ln, acc: 9, at: Date.now() });
+      return;
+    }
+    if (!navigator.geolocation){ S.geoErr = '这台设备不支持定位'; resolve(null); return; }
+    let done = false;
+    const timer = setTimeout(function(){ if (!done){ done = true; S.geoErr = '定位超时，换个开阔的地方再试'; resolve(null); } }, 12000);
+    navigator.geolocation.getCurrentPosition(
+      function(pos){
+        if (done) return; done = true; clearTimeout(timer);
+        resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0, at: Date.now() });
+      },
+      function(err){
+        if (done) return; done = true; clearTimeout(timer);
+        S.geoErr = err && err.code === 1 ? '定位权限被拒绝，请在微信里允许' : '定位失败，换个地方再试';
+        resolve(null);
+      },
+      { enableHighAccuracy: true, timeout: 11000, maximumAge: 0 }
+    );
+  });
+}
+function retryGeo(){ S.geoErr = null; refreshGeo(); }
+function refreshGeo(){
+  getGeo().then(function(g){
+    S.geo = g;
+    if (S.screen === 'checkin') renderCheckin();
+  });
+}
+
+/* ============ 打卡 ============ */
+function renderCheckin(){
+  const t = S.cur; if (!t) return go('home');
+  const p = place(t.placeId);
+  const g = S.geo;
+  let dist = null, inFence = false;
+  if (g){
+    dist = haversine(g, p);
+    inFence = dist <= t.radius;
+  }
+  $('#ciMap').innerHTML = islandSVG({
+    pins:[Object.assign({ icon:'📍' }, p)],
+    focus: Object.assign({ radius:t.radius }, p),
+    user: g
+  });
+  $('#ciTag').textContent = g ? '定位成功 · 精度 ±' + Math.round(g.acc) + 'm' : (S.geoErr || '正在定位…');
+  $('#ciTag').classList.toggle('bad', !g && !!S.geoErr);
+
+  const num = $('#ringNum'), txt = $('#ringTxt'), arc = $('#ringArc');
+  if (g){
+    const ratio = Math.max(0, Math.min(1, 1 - dist / (t.radius * 3)));
+    arc.style.strokeDashoffset = String(327 * (1 - ratio));
+    arc.style.stroke = inFence ? '#0FB981' : '#FF5A36';
+    num.textContent = inFence ? '到了' : fmtDist(dist);
+    num.style.color = inFence ? '#0A9A6B' : '';
+    txt.textContent = inFence ? '距中心 ' + fmtDist(dist) : '还差 ' + fmtDist(Math.max(0, dist - t.radius));
+  } else {
+    num.textContent = '—'; txt.textContent = S.geoErr || '定位中';
+  }
+
+  const items = [
+    { ok: !!g, bad: !g && !!S.geoErr, b:'拿到位置', s: g ? '精度 ±' + Math.round(g.acc) + ' 米' : (S.geoErr || '请求定位…') },
+    { ok: inFence, b:'走进 ' + t.radius + ' 米范围', s: g ? (inFence ? '距中心 ' + fmtDist(dist) : '距中心 ' + fmtDist(dist)) : '等待定位' },
+    { ok: !!S.photo, b:'拍一张现场照片', s: S.photo ? '已拍 · 已加水印' : '还没拍' }
+  ];
+  $('#checks').innerHTML = items.map(function(i){
+    const cls = i.bad ? 'bad' : (i.ok ? 'ok' : '');
+    return '<div class="ck ' + cls + '"><div class="st">' + (i.bad ? '✕' : (i.ok ? '✓' : '○')) + '</div><div class="tx"><b>' + i.b + '</b><span>' + i.s + '</span></div></div>';
+  }).join('');
+
+  $('#ciWarn').classList.toggle('show', !g && !!S.geoErr);
+  if (!g && S.geoErr) $('#ciWarn').innerHTML = '⚠️ ' + S.geoErr + '。iOS 需要在「设置 → 微信 → 位置」里允许，安卓在微信右上角「…→ 位置」里开启。';
+
+  const ready = inFence && !!S.photo;
+  setDock('<div class="line"><span>' + (ready ? '可以打卡了' : (inFence ? '再拍一张就好' : '走到范围内再打卡')) + '</span><span>' + (g ? '±' + Math.round(g.acc) + 'm' : '无定位') + '</span></div>' +
+    '<button class="btn primary" ' + (ready ? '' : 'disabled') + ' onclick="doCheckin()">' + (ready ? '打卡，告诉 TA 我到了' : (inFence ? '先拍张照片' : '还没走到')) + '</button>');
+}
+
+function pickPhoto(){
+  $('#fileIn').click();
+}
+$('#fileIn').addEventListener('change', function(e){
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.width);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      // 水印
+      const p = place(S.cur.placeId);
+      const lines = [
+        new Date().toLocaleString('zh-CN', { hour12:false }),
+        (S.geo ? S.geo.lat.toFixed(5) + ', ' + S.geo.lng.toFixed(5) + ' · ±' + Math.round(S.geo.acc) + 'm' : '无定位'),
+        p.name + ' · 岛上见'
+      ];
+      const pad = Math.round(cv.width * 0.03);
+      const fs = Math.max(11, Math.round(cv.width * 0.028));
+      ctx.font = '600 ' + fs + 'px -apple-system, "PingFang SC", sans-serif';
+      const boxH = fs * 1.5 * lines.length + pad * 1.2;
+      const grad = ctx.createLinearGradient(0, cv.height - boxH - pad, 0, cv.height);
+      grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.62)');
+      ctx.fillStyle = grad; ctx.fillRect(0, cv.height - boxH - pad, cv.width, boxH + pad);
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 4;
+      lines.forEach(function(l, i){ ctx.fillText(l, pad, cv.height - pad - (lines.length - 1 - i) * fs * 1.5); });
+      S.photo = cv.toDataURL('image/jpeg', 0.62);
+      const sh = $('#shot');
+      sh.classList.add('has');
+      sh.style.background = 'url(' + S.photo + ') center/cover';
+      const wm = $('#wm');
+      wm.style.display = 'block';
+      wm.innerHTML = lines[0] + '<br>' + lines[1];
+      renderCheckin();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+});
+
+function doCheckin(){
+  const t = S.cur, p = place(t.placeId), g = S.geo;
+  const dist = haversine(g, p);
+  t.status = 'done'; t.doneAt = Date.now(); t.photo = S.photo;
+  t.dist = dist; t.acc = g.acc; t.lat = g.lat; t.lng = g.lng;
+  save();
+  $('#sLine').innerHTML = '你在 ' + p.name + ' · 距中心 ' + fmtDist(dist) + '<br>' + timeStr(t.doneAt) + ' · 定位精度 ±' + Math.round(g.acc) + ' 米';
+  $('#sNote').textContent = t.note ? '「' + t.note + '」' : '今天也好好活动了一下。';
+  $('#success').classList.add('show');
+}
+
+/* ============ 打卡卡片 ============ */
+function saveCard(id){
+  const t = S.tasks.find(x => x.id === id) || S.cur;
+  if (!t || !t.photo) return toast('还没有照片');
+  const p = place(t.placeId);
+  const img = new Image();
+  img.onload = function(){
+    const W = 750, H = 1000;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FFF7F2'); bg.addColorStop(1, '#FFE9DC');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // 照片
+    const margin = 40, ph = 560, iw = W - margin * 2;
+    const r = 28;
+    ctx.save();
+    roundRect(ctx, margin, margin, iw, ph, r); ctx.clip();
+    const scale = Math.max(iw / img.width, ph / img.height);
+    const dw = img.width * scale, dh = img.height * scale;
+    ctx.drawImage(img, margin + (iw - dw)/2, margin + (ph - dh)/2, dw, dh);
+    ctx.restore();
+
+    ctx.fillStyle = '#141821';
+    ctx.font = '800 44px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('我到了 · ' + p.name, margin, margin + ph + 78);
+
+    ctx.fillStyle = '#FF5A36';
+    ctx.font = '700 32px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('★'.repeat(t.stars) + '☆'.repeat(Math.max(0, 5 - t.stars)), margin, margin + ph + 128);
+
+    ctx.fillStyle = '#7A8494';
+    ctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(new Date(t.doneAt).toLocaleString('zh-CN', { hour12:false }), margin, margin + ph + 176);
+    ctx.fillText('距中心 ' + fmtDist(t.dist) + ' · 精度 ±' + Math.round(t.acc || 0) + 'm', margin, margin + ph + 216);
+
+    if (t.note){
+      ctx.fillStyle = '#8A5B45';
+      ctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
+      wrapText(ctx, '「' + t.note + '」', margin, margin + ph + 272, iw, 40);
+    }
+    ctx.fillStyle = '#B9C1CD';
+    ctx.font = '600 24px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText('岛上见 · 马鞍岛', margin, H - 40);
+
+    const data = cv.toDataURL('image/jpeg', 0.9);
+    showCard(data);
+  };
+  img.src = t.photo;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = '', yy = y;
+  for (const ch of text){
+    if (ctx.measureText(line + ch).width > maxW){ ctx.fillText(line, x, yy); line = ch; yy += lh; }
+    else line += ch;
+  }
+  ctx.fillText(line, x, yy);
+}
+function showCard(data){
+  $('#modalBox').innerHTML = '<img src="' + data + '"><p>长按图片保存到相册，再发给 TA</p><button class="btn ghost" style="margin-top:12px" onclick="closeModal()">关闭</button>';
+  $('#modal').classList.add('show');
+}
+function closeModal(){ $('#modal').classList.remove('show'); }
+function afterSuccess(){
+  $('#success').classList.remove('show');
+  S.photo = null;
+  const sh = $('#shot');
+  sh.classList.remove('has'); sh.style.background = '#12151C';
+  $('#wm').style.display = 'none';
+  saveCard(S.cur.id);
+}
+$('#modal').addEventListener('click', function(e){ if (e.target.id === 'modal') closeModal(); });
+
+/* ============ 相册 ============ */
+function renderAlbum(){
+  const done = S.tasks.filter(t => t.status === 'done' && t.photo).sort(function(a,b){ return b.doneAt - a.doneAt; });
+  if (!done.length){
+    $('#albumList').innerHTML = '<div class="empty">还没有打卡记录。<br>去一个地方，拍一张，就会出现在这里。</div>';
+    return;
+  }
+  $('#albumList').innerHTML = done.map(function(t){
+    const p = place(t.placeId);
+    return '<div class="tl-item"><img src="' + t.photo + '"><div class="tl-body">' +
+      '<h4>' + p.name + ' <span style="color:#F5A524;font-size:12px">' + '★'.repeat(t.stars) + '</span></h4>' +
+      '<div class="m">' + new Date(t.doneAt).toLocaleString('zh-CN', { hour12:false }) + ' · 距中心 ' + fmtDist(t.dist) + '</div>' +
+      (t.note ? '<div class="n">「' + escapeHtml(t.note) + '」</div>' : '') +
+      '</div></div>';
+  }).join('');
+}
+
+/* ============ 设置 ============ */
+function renderMe(){
+  $('#meAv').textContent = S.me === 'her' ? '👧' : '🧑';
+  $('#meName').textContent = S.names[S.me || 'me'];
+  $('#meSub').textContent = S.me === 'her' ? '打卡的人' : '发任务的人';
+}
+function calibrate(){
+  toast('正在定位，请站在要校准的地点旁…');
+  getGeo().then(function(g){
+    if (!g){ toast(S.geoErr || '定位失败，换个开阔处再试'); return; }
+    const near = S.places.map(function(x){ return { p:x, d:haversine(g, x) }; }).sort(function(a,b){ return a.d - b.d; })[0];
+    if (!confirm('把你现在的位置设为「' + near.p.name + '」的打卡中心？\n当前距它约 ' + fmtDist(near.d))) return;
+    near.p.lat = g.lat; near.p.lng = g.lng; near.p.fixed = true;
+    save(); go('home'); toast('已校准「' + near.p.name + '」');
+  });
+}
+function exportData(){
+  const data = JSON.stringify({ me:S.me, names:S.names, places:S.places, tasks:S.tasks });
+  copyText(data, '数据已复制（' + Math.round(data.length/1024) + 'KB），粘贴到备忘录留存');
+}
+function importData(){
+  const s = prompt('把导出的数据粘贴到这里：');
+  if (!s) return;
+  try{
+    const d = JSON.parse(s);
+    if (d.tasks) S.tasks = d.tasks;
+    if (d.places) S.places = d.places;
+    if (d.names) S.names = d.names;
+    save(); go('home'); toast('已恢复');
+  }catch(e){ toast('数据格式不对'); }
+}
+function resetAll(){
+  if (!confirm('确定清空所有任务和照片？建议先导出备份。')) return;
+  S.tasks = []; S.photo = null; save(); go('home'); toast('已清空');
+}
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fallbackCopy(text, okMsg); });
+  } else fallbackCopy(text, okMsg);
+}
+function fallbackCopy(text, okMsg){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(okMsg); } catch(e){ toast('复制失败，请手动长按选择'); }
+  ta.remove();
+}
+
+/* ============ 启动 ============ */
+load();
+
+const DEMO_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960">' +
+  '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">' +
+  '<stop offset="0" stop-color="#22404F"/><stop offset=".5" stop-color="#D98F63"/>' +
+  '<stop offset="1" stop-color="#FFD9A8"/></linearGradient></defs>' +
+  '<rect width="720" height="960" fill="url(#s)"/>' +
+  '<rect y="640" width="720" height="320" fill="#7FA3B8" opacity=".5"/>' +
+  '<path d="M60 500 L660 440" stroke="#3B4A55" stroke-width="9"/>' +
+  '<path d="M60 500 L150 350 M660 440 L560 320 M360 470 L360 380" stroke="#3B4A55" stroke-width="5"/>' +
+  '<circle cx="540" cy="290" r="52" fill="#FFE9B0" opacity=".92"/></svg>');
+
+// 演示模式：https://...#demo,her,checkin
+(function boot(){
+  const h = location.hash.replace(/^#/, '');
+  if (h.indexOf('demo') === 0){
+    S.demo = true;
+    const parts = h.split(',');
+    S.me = parts[1] || 'me';
+    if (parts.indexOf('in') > -1) S.demoOffset = { la: 0.0004, ln: 0.0003 };
+    if (!S.tasks.length){
+      S.tasks.push({ id: uid(), placeId:'p4', radius:150, slot:'eve', stars:4, note:'今天天气好，替我去海边看看桥吧，拍张照回来。', status:'open', at: Date.now() });
+    }
+    if (parts.indexOf('done') > -1 && !S.tasks.some(function(x){ return x.status === 'done'; })){
+      S.tasks.push({ id: uid() + 'd', placeId:'p1', radius:150, slot:'morning', stars:5,
+        note:'早上去口岸那边走走，顺便看看船。', status:'done', at: Date.now() - 86400000,
+        doneAt: Date.now() - 86400000, photo: DEMO_PHOTO, dist: 62, acc: 8 });
+    }
+    S.cur = S.tasks[0];
+    go(parts[2] || 'home');
+    refreshGeo();
+    return;
+  }
+  if (importFromHash()) return;
+  if (!S.me) { go('welcome'); return; }
+  go('home');
+})();
+window.addEventListener('hashchange', function(){ importFromHash(); });
+</script>
+</body>
+</html>
